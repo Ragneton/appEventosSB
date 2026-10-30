@@ -1,7 +1,6 @@
 package com.example.appeventossb;
 
 import javafx.fxml.FXML;
-
 import java.util.function.Consumer;
 
 public class HomeController {
