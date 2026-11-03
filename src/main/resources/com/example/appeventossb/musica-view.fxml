@@ -8,14 +8,28 @@
 <?import javafx.scene.text.Font?>
 
 <VBox spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.appeventossb.MusicaController">
+      fx:controller="com.example.appeventossb.musicaController">
     <padding>
         <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
     </padding>
 
-    <fx:define>
-        <ToggleGroup fx:id="grupoModalidad"/>
-    </fx:define>
+    <HBox spacing="10.0" GridPane.columnIndex="3" GridPane.rowIndex="2">
+        <RadioButton fx:id="rbPresencial" text="Presencial" selected="true">
+            <toggleGroup>
+                <ToggleGroup fx:id="grupoModalidad"/>
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="rbOnline" text="Online">
+            <toggleGroup>
+                <fx:reference source="grupoModalidad"/>
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="rbHibrido" text="Híbrido">
+            <toggleGroup>
+                <fx:reference source="grupoModalidad"/>
+            </toggleGroup>
+        </RadioButton>
+    </HBox>
 
     <Label text="Nuevo evento - Música">
         <font><Font name="Arial Bold" size="24.0"/></font>

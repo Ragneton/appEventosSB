@@ -2,6 +2,7 @@ package com.example.appeventossb;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+
 import java.io.IOException;
 
 public class musicaController {
@@ -39,6 +40,7 @@ public class musicaController {
         enlazar(sldDifusion, lblDifusion);
         enlazar(sldOrganizacion, lblOrganizacion);
     }
+
 
     // Cada vez que se mueve el slider, actualiza el número de al lado
     private void enlazar(Slider slider, Label etiqueta) {
