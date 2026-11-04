@@ -1,11 +1,12 @@
-package com.example.appeventossb;
+package com.example.appeventossb.controller;
 
+import com.example.appeventossb.Utilidades;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 import java.io.IOException;
 
-public class musicaController {
+public class MusicaController {
 
     // Cada campo se llama igual que su fx:id del FXML
     @FXML private TextField txtNombre;

@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane fx:id="root" prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.HelloController">
+<BorderPane fx:id="root" prefHeight="600.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.controller.HelloController">
    <left>
       <VBox prefHeight="700.0" prefWidth="148.0" spacing="10.0" style="-fx-background-color: #d9d9d9;">
          <padding>
@@ -15,6 +15,7 @@
          <Button onAction="#irATecnologia" prefHeight="40.0" prefWidth="120.0" text="Tecnología" />
          <Button onAction="#irADeporte" prefHeight="40.0" prefWidth="120.0" text="Deporte" />
          <Button onAction="#irACultura" prefHeight="40.0" prefWidth="120.0" text="Cultura" />
+         <Button layoutX="20.0" layoutY="220.0" prefHeight="40.0" prefWidth="120.0" text="TableView" />
       </VBox>
    </left>
 </BorderPane>

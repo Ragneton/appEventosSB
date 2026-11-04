@@ -1,33 +1,34 @@
-package com.example.appeventossb;
+package com.example.appeventossb.controller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.BorderPane;
+
 import java.io.IOException;
 
 public class HelloController {
+
+    // Carpeta donde están todos los FXML (empieza por / = desde la raíz de resources)
+    private static final String RUTA = "/com/example/appeventossb/";
 
     @FXML
     private BorderPane root;
 
     @FXML
     public void initialize() {
-        cargarHome();                       // <-- cambia: antes cargarVista("home-view.fxml")
+        cargarHome();
     }
 
-    @FXML private void irAHome() {
-        cargarHome();                       // <-- cambia
-    }
-
+    @FXML private void irAHome()       { cargarHome(); }
     @FXML private void irAMusica()     { cargarVista("musica-view.fxml"); }
     @FXML private void irATecnologia() { cargarVista("tecnologia-view.fxml"); }
     @FXML private void irADeporte()    { cargarVista("deporte-view.fxml"); }
     @FXML private void irACultura()    { cargarVista("cultura-view.fxml"); }
 
-    // Carga Home y le pasa la acción de navegar a su controlador   <-- método nuevo
+    // Carga Home y le pasa la acción de navegar a su controlador
     private void cargarHome() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("home-view.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + "home-view.fxml"));
             root.setCenter(loader.load());
 
             HomeController homeController = loader.getController();
@@ -40,7 +41,7 @@ public class HelloController {
     // Carga cualquier otra vista y la pone en el centro
     private void cargarVista(String archivo) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(archivo));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + archivo));
             root.setCenter(loader.load());
         } catch (IOException e) {
             e.printStackTrace();

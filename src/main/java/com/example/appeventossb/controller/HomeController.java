@@ -1,4 +1,4 @@
-package com.example.appeventossb;
+package com.example.appeventossb.controller;
 
 import javafx.fxml.FXML;
 import java.util.function.Consumer;
