@@ -68,19 +68,6 @@
                 <Image url="@Marenostrum-Fuengirola.jpg" />
             </image>
         </ImageView>
-      <columnConstraints>
-         <ColumnConstraints />
-         <ColumnConstraints />
-         <ColumnConstraints />
-         <ColumnConstraints />
-      </columnConstraints>
-      <rowConstraints>
-         <RowConstraints />
-         <RowConstraints />
-         <RowConstraints />
-         <RowConstraints />
-         <RowConstraints />
-      </rowConstraints>
     </GridPane>
 
     <!-- ============ Valoraciones ============ -->
@@ -100,16 +87,6 @@
         <Label text="Organización:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
         <Slider fx:id="sldOrganizacion" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" prefWidth="350.0" snapToTicks="true" value="5.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
         <Label fx:id="lblOrganizacion" style="-fx-font-weight: bold; -fx-border-color: #cccccc; -fx-padding: 3 10 3 10;" text="5" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-      <columnConstraints>
-         <ColumnConstraints />
-         <ColumnConstraints />
-         <ColumnConstraints />
-      </columnConstraints>
-      <rowConstraints>
-         <RowConstraints />
-         <RowConstraints />
-         <RowConstraints />
-      </rowConstraints>
     </GridPane>
 
     <!-- ============ Botones ============ -->
