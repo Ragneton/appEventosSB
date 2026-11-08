@@ -1,7 +1,9 @@
 package com.example.appeventossb.controller;
 
+import com.example.appeventossb.Utilidades;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Alert;
 import javafx.scene.layout.BorderPane;
 
 import java.io.IOException;
@@ -18,12 +20,24 @@ public class HelloController {
     public void initialize() {
         cargarHome();
     }
-
-    @FXML private void irAHome()       { cargarHome(); }
-    @FXML private void irAMusica()     { cargarVista("musica-view.fxml"); }
-    @FXML private void irATecnologia() { cargarVista("tecnologia-view.fxml"); }
-    @FXML private void irADeporte()    { cargarVista("deporte-view.fxml"); }
-    @FXML private void irACultura()    { cargarVista("cultura-view.fxml"); }
+    @FXML private void irAHome(){
+        cargarHome();
+    }
+    @FXML private void irAMusica()     {
+        cargarVista("musica-view.fxml");
+    }
+    @FXML private void irATecnologia() {
+        cargarVista("tecnologia-view.fxml");
+    }
+    @FXML private void irADeporte()    {
+        cargarVista("deporte-view.fxml");
+    }
+    @FXML private void irACultura()    {
+        cargarVista("cultura-view.fxml");
+    }
+    @FXML private void irAEventos() {
+        cargarVista("eventos-view.fxml");
+    }
 
     // Carga Home y le pasa la acción de navegar a su controlador
     private void cargarHome() {
@@ -34,7 +48,7 @@ public class HelloController {
             HomeController homeController = loader.getController();
             homeController.setNavegar(this::cargarVista);
         } catch (IOException e) {
-            e.printStackTrace();
+            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo cargar la vista: " + e.getMessage());
         }
     }
 
@@ -44,7 +58,7 @@ public class HelloController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + archivo));
             root.setCenter(loader.load());
         } catch (IOException e) {
-            e.printStackTrace();
+            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo cargar la vista: " + e.getMessage());
         }
     }
 }

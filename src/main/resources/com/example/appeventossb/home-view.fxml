@@ -55,6 +55,14 @@
          <Label text="⭐"><font><Font name="Arial Bold" size="36.0" /></font></Label>
          <Label text="CULTURA"><font><Font name="Arial Bold" size="13.0" /></font></Label>
       </VBox>
+
+      <VBox alignment="CENTER" onMouseClicked="#irAEventos" prefHeight="120.0" prefWidth="120.0" spacing="5.0" style="-fx-background-color: linear-gradient(to bottom right, #f0f0f0, #bdbdbd); -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #555555; -fx-border-width: 3;">
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
+         <Label text="📋"><font><Font name="Arial Bold" size="36.0" /></font></Label>
+         <Label text="EVENTOS" textAlignment="CENTER" wrapText="true"><font><Font name="Arial Bold" size="13.0" /></font></Label>
+      </VBox>
    </HBox>
 
    <Label text="Seleccione una categoría en el menú para registrar un evento">

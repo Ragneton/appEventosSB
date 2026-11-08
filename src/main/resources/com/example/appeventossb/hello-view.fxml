@@ -15,7 +15,8 @@
          <Button onAction="#irATecnologia" prefHeight="40.0" prefWidth="120.0" text="Tecnología" />
          <Button onAction="#irADeporte" prefHeight="40.0" prefWidth="120.0" text="Deporte" />
          <Button onAction="#irACultura" prefHeight="40.0" prefWidth="120.0" text="Cultura" />
-         <Button layoutX="20.0" layoutY="220.0" prefHeight="40.0" prefWidth="120.0" text="TableView" />
+         <Button onAction="#irAEventos" prefHeight="40.0" prefWidth="120.0" text="Eventos" />
+
       </VBox>
    </left>
 </BorderPane>

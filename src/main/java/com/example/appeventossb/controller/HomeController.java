@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 
 public class HomeController {
 
+    // La accion d navegar que viene desde hellocontroller
     private Consumer<String> navegar;
 
     // HelloController nos pasa aquí la acción de navegar
@@ -13,6 +14,7 @@ public class HomeController {
     }
 
     // Metodo para hacer que cuando se pulse un panel se vayan a las pestañas tambien
+    // Cuando se pulsa la tarjeta se dirije a x sitio
     private void ir(String archivo) {
         if (navegar == null) {
             System.out.println("ERROR: HelloController no ha llamado a setNavegar");
@@ -25,4 +27,5 @@ public class HomeController {
     @FXML private void irATecnologia() { ir("tecnologia-view.fxml"); }
     @FXML private void irADeporte()    { ir("deporte-view.fxml"); }
     @FXML private void irACultura()    { ir("cultura-view.fxml"); }
+    @FXML private void irAEventos()    { ir("eventos-view.fxml"); }
 }

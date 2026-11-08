@@ -119,7 +119,7 @@ public class TecnologiaController {
         cmbNivel.setValue("Intermedio");
         txtUbicacion.clear();
         dpFecha.setValue(null);
-        spAforo.getValueFactory().setValue(0);
+        spAforo.getValueFactory().setValue(500);
         cbInscripcionPre.setSelected(false);
         cmbModalidad.setValue("Presencial");
         txtPublicoObj.clear();

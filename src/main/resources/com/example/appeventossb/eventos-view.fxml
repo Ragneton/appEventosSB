@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.controller.EventosController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="Listado de eventos">
+        <font><Font name="Arial Bold" size="24.0" /></font>
+    </Label>
+
+    <TableView fx:id="tablaEventos" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCategoria" prefWidth="100.0" text="Categoría" />
+            <TableColumn fx:id="colNombre" prefWidth="200.0" text="Nombre" />
+            <TableColumn fx:id="colTipo" prefWidth="130.0" text="Tipo" />
+            <TableColumn fx:id="colUbicacion" prefWidth="180.0" text="Ubicación" />
+            <TableColumn fx:id="colFecha" prefWidth="100.0" text="Fecha" />
+            <TableColumn fx:id="colAforo" prefWidth="70.0" text="Aforo" />
+            <TableColumn fx:id="colDestacado" prefWidth="90.0" text="Destacado" />
+        </columns>
+    </TableView>
+
+    <Label text="Selecciona un evento de la tabla para modificarlo">
+        <font><Font name="Arial Bold" size="14.0" /></font>
+    </Label>
+
+    <!-- Desactivado hasta que se selecciona una fila -->
+    <GridPane fx:id="formulario" disable="true" hgap="15.0" vgap="10.0">
+        <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtNombre" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Ubicación" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        <TextField fx:id="txtUbicacion" prefWidth="250.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+        <Label text="Fecha" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <DatePicker fx:id="dpFecha" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Aforo" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+        <Spinner fx:id="spAforo" prefWidth="150.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+        <CheckBox fx:id="cbDestacado" text="Destacado" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+   <HBox prefHeight="30.0" prefWidth="200.0" spacing="15.0">
+      <children>
+            <Button onAction="#guardarCambios" text="Guardar cambios" />
+            <Button onAction="#cancelar" text="Cancelar" />
+      </children>
+   </HBox>
+
+    <Label fx:id="lblTotal" text="">
+        <font><Font name="Arial" size="14.0" /></font>
+    </Label>
+</VBox>
