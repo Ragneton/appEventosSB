@@ -4,51 +4,48 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
 
 <VBox spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.controller.TecnologiaController">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
 
-    <Label text="Nuevo evento - Tecnología">
-        <font><Font name="Arial Bold" size="24.0" /></font>
-    </Label>
+    <Label styleClass="titulo" text="Nuevo evento - Tecnología" />
 
     <!-- ============ Formulario ============ -->
     <GridPane hgap="15.0" vgap="15.0">
         <!-- Fila 0 -->
-        <Label style="-fx-font-weight: bold;" text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <Label styleClass="etiqueta" text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
         <TextField fx:id="txtNombre" prefWidth="200.0" promptText="Nombre del evento" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-        <Label style="-fx-font-weight: bold;" text="Tipo:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        <Label styleClass="etiqueta" text="Tipo:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
         <ComboBox fx:id="cmbTipo" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
         <!-- Fila 1 -->
-        <Label style="-fx-font-weight: bold;" text="Temática:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <Label styleClass="etiqueta" text="Temática:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
         <TextField fx:id="txtTematica" prefWidth="200.0" promptText="Temática" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-        <Label style="-fx-font-weight: bold;" text="Nivel:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+        <Label styleClass="etiqueta" text="Nivel:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
         <ComboBox fx:id="cmbNivel" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
 
         <!-- Fila 2 -->
-        <Label style="-fx-font-weight: bold;" text="Ubicación:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <Label styleClass="etiqueta" text="Ubicación:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
         <TextField fx:id="txtUbicacion" prefWidth="200.0" promptText="Ubicación" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-        <Label style="-fx-font-weight: bold;" text="Fecha:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+        <Label styleClass="etiqueta" text="Fecha:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
         <DatePicker fx:id="dpFecha" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="2" />
 
         <!-- Fila 3 -->
-        <Label style="-fx-font-weight: bold;" text="Aforo:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <Label styleClass="etiqueta" text="Aforo:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
         <Spinner fx:id="spAforo" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-        <Label style="-fx-font-weight: bold;" text="Inscripción previa:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+        <Label styleClass="etiqueta" text="Inscripción previa:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
         <CheckBox fx:id="cbInscripcionPre" text="Sí" GridPane.columnIndex="3" GridPane.rowIndex="3" />
 
         <!-- Fila 4 -->
-        <Label style="-fx-font-weight: bold;" text="Modalidad:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <Label styleClass="etiqueta" text="Modalidad:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
         <ComboBox fx:id="cmbModalidad" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-        <Label style="-fx-font-weight: bold;" text="Público objetivo:" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+        <Label styleClass="etiqueta" text="Público objetivo:" GridPane.columnIndex="2" GridPane.rowIndex="4" />
         <TextField fx:id="txtPublicoObj" prefWidth="200.0" promptText="Público objetivo" GridPane.columnIndex="3" GridPane.rowIndex="4" />
 
         <!-- Fila 5 -->
-        <Label style="-fx-font-weight: bold;" text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+        <Label styleClass="etiqueta" text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
         <TextArea fx:id="txtDescripcion" prefRowCount="3" promptText="Descripción" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="5" />
 
         <!-- Imagen: no ocupa celda y flota a la derecha -->
@@ -57,54 +54,52 @@
                 <Image url="@tecnologia.jpg" />
             </image>
         </ImageView>
-      <columnConstraints>
-         <ColumnConstraints />
-         <ColumnConstraints />
-         <ColumnConstraints />
-         <ColumnConstraints />
-      </columnConstraints>
-      <rowConstraints>
-         <RowConstraints />
-         <RowConstraints />
-         <RowConstraints />
-         <RowConstraints />
-         <RowConstraints />
-         <RowConstraints />
-      </rowConstraints>
+        <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
     </GridPane>
 
     <!-- ============ Valoraciones ============ -->
-    <Label text="Valoraciones previas (1-10)">
-        <font><Font name="Arial Bold" size="16.0" /></font>
-    </Label>
+    <Label styleClass="subtitulo" text="Valoraciones previas (1-10)" />
 
     <GridPane hgap="15.0" vgap="15.0">
         <Label text="Interés esperado:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
         <Slider fx:id="sldInteres" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" prefWidth="350.0" snapToTicks="true" value="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-        <Label fx:id="lblInteres" style="-fx-font-weight: bold; -fx-border-color: #cccccc; -fx-padding: 3 10 3 10;" text="5" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        <Label fx:id="lblInteres" styleClass="valor-slider" text="5" GridPane.columnIndex="2" GridPane.rowIndex="0" />
 
         <Label text="Difusión prevista:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
         <Slider fx:id="sldDifusion" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" prefWidth="350.0" snapToTicks="true" value="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-        <Label fx:id="lblDifusion" style="-fx-font-weight: bold; -fx-border-color: #cccccc; -fx-padding: 3 10 3 10;" text="5" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+        <Label fx:id="lblDifusion" styleClass="valor-slider" text="5" GridPane.columnIndex="2" GridPane.rowIndex="1" />
 
         <Label text="Organización:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
         <Slider fx:id="sldOrganizacion" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" prefWidth="350.0" snapToTicks="true" value="5.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-        <Label fx:id="lblOrganizacion" style="-fx-font-weight: bold; -fx-border-color: #cccccc; -fx-padding: 3 10 3 10;" text="5" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-      <columnConstraints>
-         <ColumnConstraints />
-         <ColumnConstraints />
-         <ColumnConstraints />
-      </columnConstraints>
-      <rowConstraints>
-         <RowConstraints />
-         <RowConstraints />
-         <RowConstraints />
-      </rowConstraints>
+        <Label fx:id="lblOrganizacion" styleClass="valor-slider" text="5" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+        <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
     </GridPane>
 
     <!-- ============ Botones ============ -->
     <HBox spacing="15.0">
-        <Button onAction="#guardar" text="Guardar evento" />
-        <Button onAction="#limpiar" text="Limpiar" />
+        <Button onAction="#guardar" styleClass="boton-guardar" text="Guardar evento" />
+        <Button onAction="#limpiar" styleClass="boton-secundario" text="Limpiar" />
     </HBox>
 </VBox>

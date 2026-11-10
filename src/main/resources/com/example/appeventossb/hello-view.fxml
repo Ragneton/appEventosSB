@@ -4,21 +4,19 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-
-
-<BorderPane fx:id="root" prefHeight="600.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.controller.HelloController">
+<!-- stylesheets: aquí se carga styles.css UNA sola vez y se aplica a todas las vistas que se cargan dentro -->
+<BorderPane fx:id="root" prefHeight="600.0" prefWidth="1080.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.controller.HelloController">
    <left>
-      <VBox alignment="CENTER" prefHeight="700.0" prefWidth="148.0" spacing="10.0" style="-fx-background-color: #d9d9d9;">
+      <VBox alignment="CENTER" prefHeight="700.0" prefWidth="148.0" spacing="10.0" styleClass="menu-lateral">
          <padding>
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
          </padding>
-         <Button onAction="#irAHome" prefHeight="40.0" prefWidth="120.0" text="Home" />
-         <Button onAction="#irAMusica" prefHeight="40.0" prefWidth="120.0" text="Música" />
-         <Button onAction="#irATecnologia" prefHeight="40.0" prefWidth="120.0" text="Tecnología" />
-         <Button onAction="#irADeporte" prefHeight="40.0" prefWidth="120.0" text="Deporte" />
-         <Button onAction="#irACultura" prefHeight="40.0" prefWidth="120.0" text="Cultura" />
-         <Button onAction="#irAEventos" prefHeight="40.0" prefWidth="120.0" text="Eventos" />
-
+         <Button onAction="#irAHome" prefHeight="40.0" prefWidth="120.0" styleClass="boton-menu" text="Home" />
+         <Button onAction="#irAMusica" prefHeight="40.0" prefWidth="120.0" styleClass="boton-menu" text="Música" />
+         <Button onAction="#irATecnologia" prefHeight="40.0" prefWidth="120.0" styleClass="boton-menu" text="Tecnología" />
+         <Button onAction="#irADeporte" prefHeight="40.0" prefWidth="120.0" styleClass="boton-menu" text="Deporte" />
+         <Button onAction="#irACultura" prefHeight="40.0" prefWidth="120.0" styleClass="boton-menu" text="Cultura" />
+         <Button onAction="#irAEventos" prefHeight="40.0" prefWidth="120.0" styleClass="boton-menu" text="Eventos" />
       </VBox>
    </left>
 </BorderPane>

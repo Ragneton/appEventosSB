@@ -29,13 +29,16 @@ public class TecnologiaController {
     @FXML
     public void initialize() {
         cmbTipo.getItems().addAll("Charla", "Taller", "Feria", "Jornada", "Hackaton");
-        cmbTipo.setValue("Charla");
+        cmbTipo.setPromptText("Elige una opción");
 
         cmbNivel.getItems().addAll("Principiante", "Intermedio", "Avanzado");
-        cmbNivel.setValue("Intermedio");
+        cmbNivel.setPromptText("Elige una opción");
 
         cmbModalidad.getItems().addAll("Presencial", "Online", "Híbrido");
-        cmbModalidad.setValue("Presencial");
+        cmbModalidad.setPromptText("");
+        cmbModalidad.setPromptText("");
+
+        dpFecha.setEditable(false);
 
         spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 5000, 500, 50));
 

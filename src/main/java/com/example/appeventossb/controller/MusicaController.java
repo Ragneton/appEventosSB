@@ -30,10 +30,13 @@ public class MusicaController {
     @FXML
     public void initialize() {
         cmbTipo.getItems().addAll("Concierto", "Festival", "Recital");
-        cmbTipo.setValue("Concierto");
+        cmbTipo.setPromptText("Elige una opción");
 
         cmbPublico.getItems().addAll("Todos los públicos", "Adultos", "Jóvenes", "Infantil");
-        cmbPublico.setValue("Todos los públicos");
+        cmbPublico.setPromptText("Elige una opción");
+
+        //Esto hace que en el campo de la fecha no se pueda escribir
+        dpFecha.setEditable(false);
 
         spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 100000, 500, 50));
 

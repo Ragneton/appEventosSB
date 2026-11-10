@@ -27,10 +27,12 @@ public class CulturaController {
     @FXML
     public void initialize() {
         cmbTipo.getItems().addAll("Exposición", "Teatro", "Cine", "Feria", "Encuentro cultural");
-        cmbTipo.setValue("Feria");
+        cmbTipo.setPromptText("Elige una opción");
 
         cmbModalidad.getItems().addAll("Presencial", "Online", "Híbrido");
-        cmbModalidad.setValue("Presencial");
+        cmbModalidad.setPromptText("Elige una opción");
+
+        dpFecha.setEditable(false);
 
         spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 5000, 500, 50));
 
@@ -107,10 +109,10 @@ public class CulturaController {
     @FXML
     private void limpiar() {
         txtNombre.clear();
-        cmbTipo.setValue("Feria");
+        cmbTipo.setValue("Exposición");
         txtUbicacion.clear();
         dpFecha.setValue(null);
-        spAforo.getValueFactory().setValue(0);
+        spAforo.getValueFactory().setValue(500);
         txtPublicoObj.clear();
         cmbModalidad.setValue("Presencial");
         cbGratis.setSelected(false);

@@ -5,7 +5,7 @@ import java.util.function.Consumer;
 
 public class HomeController {
 
-    // La accion d navegar que viene desde hellocontroller
+    // La accion de navegar que viene desde hellocontroller
     private Consumer<String> navegar;
 
     // HelloController nos pasa aquí la acción de navegar

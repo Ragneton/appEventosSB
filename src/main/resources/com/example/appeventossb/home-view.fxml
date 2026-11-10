@@ -1,71 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
 
-<VBox spacing="20.0" stylesheets="@styles.css" styleClass="fondo-home" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.controller.HomeController">
+<VBox spacing="20.0" styleClass="fondo-home" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.controller.HomeController">
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
 
-   <Label style="-fx-text-fill: #ffffff;" text="AppEventos">
-      <font><Font name="Arial Bold" size="40.0" /></font>
-   </Label>
-
-   <Label style="-fx-text-fill: #ffffff;" text="Gestión de eventos">
-      <font><Font name="Arial" size="18.0" /></font>
-   </Label>
+   <Label styleClass="titulo-home" text="AppEventos" />
+   <Label styleClass="subtitulo-home" text="Gestión de eventos" />
 
    <HBox spacing="20.0">
+      <!-- Cada tarjeta lleva 2 clases separadas por coma: la común (tarjeta) y la suya (colores) -->
       <!-- Tarjeta Música -->
-      <VBox alignment="CENTER" onMouseClicked="#irAMusica" prefHeight="120.0" prefWidth="120.0" spacing="5.0" style="-fx-background-color: linear-gradient(to bottom right, #fde4f2, #e8a9d0); -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #b0558f; -fx-border-width: 3;">
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor>
-         <Label text="🎵"><font><Font name="Arial Bold" size="36.0" /></font></Label>
-         <Label text="MÚSICA"><font><Font name="Arial Bold" size="13.0" /></font></Label>
+      <VBox alignment="CENTER" onMouseClicked="#irAMusica" prefHeight="120.0" prefWidth="120.0" spacing="5.0" styleClass="tarjeta, tarjeta-musica">
+         <Label styleClass="tarjeta-icono" text="🎵" />
+         <Label styleClass="tarjeta-texto" text="MÚSICA" />
       </VBox>
 
       <!-- Tarjeta Tecnología -->
-      <VBox alignment="CENTER" onMouseClicked="#irATecnologia" prefHeight="120.0" prefWidth="120.0" spacing="5.0" style="-fx-background-color: linear-gradient(to bottom right, #dff6fb, #8fd3ea); -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #3d8bab; -fx-border-width: 3;">
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor>
-         <Label text="🖥️"><font><Font name="Arial Bold" size="36.0" /></font></Label>
-         <Label text="TECNOLOGÍA"><font><Font name="Arial Bold" size="13.0" /></font></Label>
+      <VBox alignment="CENTER" onMouseClicked="#irATecnologia" prefHeight="120.0" prefWidth="120.0" spacing="5.0" styleClass="tarjeta, tarjeta-tecnologia">
+         <Label styleClass="tarjeta-icono" text="🖥️" />
+         <Label styleClass="tarjeta-texto" text="TECNOLOGÍA" />
       </VBox>
 
       <!-- Tarjeta Deporte -->
-      <VBox alignment="CENTER" onMouseClicked="#irADeporte" prefHeight="120.0" prefWidth="120.0" spacing="5.0" style="-fx-background-color: linear-gradient(to bottom right, #dff5ec, #93d9bb); -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #3f9a73; -fx-border-width: 3;">
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor>
-         <Label text="⚽"><font><Font name="Arial Bold" size="36.0" /></font></Label>
-         <Label text="DEPORTE"><font><Font name="Arial Bold" size="13.0" /></font></Label>
+      <VBox alignment="CENTER" onMouseClicked="#irADeporte" prefHeight="120.0" prefWidth="120.0" spacing="5.0" styleClass="tarjeta, tarjeta-deporte">
+         <Label styleClass="tarjeta-icono" text="⚽" />
+         <Label styleClass="tarjeta-texto" text="DEPORTE" />
       </VBox>
 
       <!-- Tarjeta Cultura -->
-      <VBox alignment="CENTER" onMouseClicked="#irACultura" prefHeight="120.0" prefWidth="120.0" spacing="5.0" style="-fx-background-color: linear-gradient(to bottom right, #fbf0de, #e8c98f); -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #b88a2e; -fx-border-width: 3;">
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor>
-         <Label text="⭐"><font><Font name="Arial Bold" size="36.0" /></font></Label>
-         <Label text="CULTURA"><font><Font name="Arial Bold" size="13.0" /></font></Label>
+      <VBox alignment="CENTER" onMouseClicked="#irACultura" prefHeight="120.0" prefWidth="120.0" spacing="5.0" styleClass="tarjeta, tarjeta-cultura">
+         <Label styleClass="tarjeta-icono" text="⭐" />
+         <Label styleClass="tarjeta-texto" text="CULTURA" />
       </VBox>
 
-      <VBox alignment="CENTER" onMouseClicked="#irAEventos" prefHeight="120.0" prefWidth="120.0" spacing="5.0" style="-fx-background-color: linear-gradient(to bottom right, #f0f0f0, #bdbdbd); -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #555555; -fx-border-width: 3;">
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor>
-         <Label text="📋"><font><Font name="Arial Bold" size="36.0" /></font></Label>
-         <Label text="EVENTOS" textAlignment="CENTER" wrapText="true"><font><Font name="Arial Bold" size="13.0" /></font></Label>
+      <!-- Tarjeta Eventos -->
+      <VBox alignment="CENTER" onMouseClicked="#irAEventos" prefHeight="120.0" prefWidth="120.0" spacing="5.0" styleClass="tarjeta, tarjeta-eventos">
+         <Label styleClass="tarjeta-icono" text="📋" />
+         <Label styleClass="tarjeta-texto" text="EVENTOS" textAlignment="CENTER" wrapText="true" />
       </VBox>
    </HBox>
 
-   <Label style="-fx-text-fill: #ffffff;" text="Seleccione una categoría en el menú para registrar un evento">
-      <font><Font name="Arial" size="15.0" /></font>
-   </Label>
+   <Label styleClass="texto-home" text="Seleccione una categoría en el menú para registrar un evento" />
 </VBox>

@@ -27,7 +27,9 @@ public class DeporteController {
     @FXML
     public void initialize() {
         cmbTipo.getItems().addAll("Competición", "Torneo", "Exhibición", "Actividad deportiva");
-        cmbTipo.setValue("Competición");
+        cmbTipo.setPromptText("Elige una opción");
+
+        dpFecha.setEditable(false);
 
         spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 2500, 500, 50));
 
@@ -111,7 +113,7 @@ public class DeporteController {
         cmbTipo.setValue("Competición");
         txtUbicacion.clear();
         dpFecha.setValue(null);
-        spAforo.getValueFactory().setValue(0);
+        spAforo.getValueFactory().setValue(500);
         cbMaterialEspecifico.setSelected(false);
         cbDestacado.setSelected(false);
         txtPublicoObj.clear();
