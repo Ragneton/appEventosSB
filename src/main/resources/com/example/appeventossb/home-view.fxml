@@ -6,16 +6,16 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.controller.HomeController">
+<VBox spacing="20.0" stylesheets="@styles.css" styleClass="fondo-home" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.controller.HomeController">
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
 
-   <Label text="AppEventos">
+   <Label style="-fx-text-fill: #ffffff;" text="AppEventos">
       <font><Font name="Arial Bold" size="40.0" /></font>
    </Label>
 
-   <Label style="-fx-text-fill: gray;" text="Gestión de eventos">
+   <Label style="-fx-text-fill: #ffffff;" text="Gestión de eventos">
       <font><Font name="Arial" size="18.0" /></font>
    </Label>
 
@@ -65,7 +65,7 @@
       </VBox>
    </HBox>
 
-   <Label text="Seleccione una categoría en el menú para registrar un evento">
+   <Label style="-fx-text-fill: #ffffff;" text="Seleccione una categoría en el menú para registrar un evento">
       <font><Font name="Arial" size="15.0" /></font>
    </Label>
 </VBox>

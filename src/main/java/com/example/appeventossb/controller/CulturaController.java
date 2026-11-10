@@ -32,7 +32,7 @@ public class CulturaController {
         cmbModalidad.getItems().addAll("Presencial", "Online", "Híbrido");
         cmbModalidad.setValue("Presencial");
 
-        spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 5000, 0, 50));
+        spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 5000, 500, 50));
 
         enlazar(sldInteres, lblInteres);
         enlazar(sldDifusion, lblDifusion);
@@ -83,16 +83,16 @@ public class CulturaController {
                 + Utilidades.limpiar(txtUbicacion.getText()) + ";"
                 + dpFecha.getValue() + ";"
                 + spAforo.getValue() + ";"
+                + destacado + ";"
                 + Utilidades.limpiar(txtPublicoObj.getText()) + ";"
                 + cmbModalidad.getValue() + ";"
                 + gratis + ";"
-                + destacado + ";"
                 + Utilidades.limpiar(txtDescripcion.getText()) + ";"
                 + (int) sldInteres.getValue() + ";"
                 + (int) sldDifusion.getValue() + ";"
                 + (int) sldOrganizacion.getValue();
 
-        String cabecera = "Nombre;Tipo;Ubicacion;Fecha;Aforo;PublicoObjetivo;Modalidad;Gratuito;Destacado;Descripcion;Interes;Difusion;Organizacion";
+        String cabecera = "Nombre;Tipo;Ubicacion;Fecha;Aforo;Destacado;PublicoObjetivo;Modalidad;Gratuito;Descripcion;Interes;Difusion;Organizacion";
 
         // ---- Guardar
         try {

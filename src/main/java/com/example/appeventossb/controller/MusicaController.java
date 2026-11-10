@@ -80,20 +80,19 @@ public class MusicaController {
         String destacado = cbDestacado.isSelected() ? "Sí" : "No";
 
         String linea = Utilidades.limpiar(txtNombre.getText()) + ";"
-                + Utilidades.limpiar(txtUbicacion.getText()) + ";"
                 + cmbTipo.getValue() + ";"
-                + cmbPublico.getValue() + ";"
+                + Utilidades.limpiar(txtUbicacion.getText()) + ";"
                 + dpFecha.getValue() + ";"
-                + modalidad.getText() + ";"
                 + spAforo.getValue() + ";"
                 + destacado + ";"
+                + cmbPublico.getValue() + ";"
+                + modalidad.getText() + ";"
                 + Utilidades.limpiar(txtDescripcion.getText()) + ";"
                 + (int) sldInteres.getValue() + ";"
                 + (int) sldDifusion.getValue() + ";"
                 + (int) sldOrganizacion.getValue();
 
-        String cabecera = "Nombre;Lugar;Tipo;Publico;Fecha;Modalidad;Aforo;Destacado;Descripcion;Interes;Difusion;Organizacion";
-
+        String cabecera = "Nombre;Tipo;Ubicacion;Fecha;Aforo;Destacado;Publico;Modalidad;Descripcion;Interes;Difusion;Organizacion";
         // ---- Guardar
         try {
             Utilidades.guardarEnCsv("musica.csv", cabecera, linea);

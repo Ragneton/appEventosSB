@@ -86,11 +86,12 @@ public class TecnologiaController {
 
         String linea = Utilidades.limpiar(txtNombre.getText()) + ";"
                 + cmbTipo.getValue() + ";"
-                + Utilidades.limpiar(txtTematica.getText()) + ";"
-                + cmbNivel.getValue() + ";"
                 + Utilidades.limpiar(txtUbicacion.getText()) + ";"
                 + dpFecha.getValue() + ";"
                 + spAforo.getValue() + ";"
+                + "-" + ";"                       // Tecnología no tiene "destacado"
+                + Utilidades.limpiar(txtTematica.getText()) + ";"
+                + cmbNivel.getValue() + ";"
                 + inscripcion + ";"
                 + cmbModalidad.getValue() + ";"
                 + Utilidades.limpiar(txtPublicoObj.getText()) + ";"
@@ -99,7 +100,7 @@ public class TecnologiaController {
                 + (int) sldDifusion.getValue() + ";"
                 + (int) sldOrganizacion.getValue();
 
-        String cabecera = "Nombre;Tipo;Tematica;Nivel;Ubicacion;Fecha;Aforo;InscripcionPrevia;Modalidad;PublicoObjetivo;Descripcion;Interes;Difusion;Organizacion";
+        String cabecera = "Nombre;Tipo;Ubicacion;Fecha;Aforo;Destacado;Tematica;Nivel;InscripcionPrevia;Modalidad;PublicoObjetivo;Descripcion;Interes;Difusion;Organizacion";
 
         // ---- Guardar
         try {

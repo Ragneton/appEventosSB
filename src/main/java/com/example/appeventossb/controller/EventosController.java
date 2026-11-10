@@ -18,20 +18,9 @@ import java.util.List;
 
 public class EventosController {
 
-    // Posición (empezando en 0) de cada dato dentro de cada CSV.
-    // Orden del array: nombre, tipo, ubicación, fecha, aforo, destacado (-1 = ese CSV no lo tiene)
-    private static final int[] MUSICA     = {0, 2, 1, 4, 6, 7};
-    private static final int[] TECNOLOGIA = {0, 1, 4, 5, 6, -1};
-    private static final int[] DEPORTE    = {0, 2, 3, 4, 5, 7};
-    private static final int[] CULTURA    = {0, 1, 2, 3, 4, 8};
-
-    // Para no escribir números sueltos al usar esos arrays
-    private static final int NOMBRE = 0;
-    private static final int TIPO = 1;
-    private static final int UBICACION = 2;
-    private static final int FECHA = 3;
-    private static final int AFORO = 4;
-    private static final int DESTACADO = 5;
+    // Todas las líneas de los CSV empiezan igual:
+    //   posición 0 = Nombre, 1 = Tipo, 2 = Ubicación, 3 = Fecha, 4 = Aforo, 5 = Destacado
+    // Lo que va después (descripción, valoraciones...) cambia según la categoría y aquí no se toca.
 
     // ---- Tabla
     @FXML private TableView<Evento> tablaEventos;
@@ -63,9 +52,9 @@ public class EventosController {
         colAforo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAforo()));
         colDestacado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDestacado()));
 
-        spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 100000, 0, 50));
+        spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 100000, 500, 50));
 
-        // Leemos los cuatro CSV
+        // Leemos los cuatro CSV y metemos todos los eventos en una misma lista
         ObservableList<Evento> eventos = FXCollections.observableArrayList();
         leerCsv(eventos, "musica.csv", "Música");
         leerCsv(eventos, "tecnologia.csv", "Tecnología");
@@ -80,24 +69,12 @@ public class EventosController {
                 .addListener((obs, viejo, nuevo) -> mostrarEnFormulario(nuevo));
     }
 
-    // Devuelve las posiciones de las columnas según la categoría del evento
-    private int[] posiciones(String categoria) {
-        return switch (categoria) {
-            case "Música" -> MUSICA;
-            case "Tecnología" -> TECNOLOGIA;
-            case "Deporte" -> DEPORTE;
-            default -> CULTURA;
-        };
-    }
-
-    // Lee un CSV y añade un Evento por cada línea
+    // Lee un CSV y crea un Evento por cada línea
     private void leerCsv(ObservableList<Evento> destino, String archivo, String categoria) {
         Path ruta = Path.of(archivo);
         if (Files.notExists(ruta)) {
             return;   // todavía no se ha guardado ningún evento de esa categoría
         }
-
-        int[] p = posiciones(categoria);
 
         try {
             List<String> lineas = Files.readAllLines(ruta, StandardCharsets.UTF_8);
@@ -107,11 +84,9 @@ public class EventosController {
                     continue;
                 }
                 String[] c = lineas.get(i).split(";", -1);
-                String destacado = (p[DESTACADO] == -1) ? "-" : c[p[DESTACADO]];
 
-                // Guardamos también el archivo y la línea para poder modificarla después
-                destino.add(new Evento(categoria, archivo, i, c[p[NOMBRE]], c[p[TIPO]],
-                        c[p[UBICACION]], c[p[FECHA]], c[p[AFORO]], destacado));
+                // Guardamos también el archivo y el número de línea para poder modificarla después
+                destino.add(new Evento(categoria, archivo, i, c[0], c[1], c[2], c[3], c[4], c[5]));
             }
         } catch (IOException e) {
             Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo leer " + archivo + ": " + e.getMessage());
@@ -131,9 +106,8 @@ public class EventosController {
         dpFecha.setValue(LocalDate.parse(evento.getFecha()));
         spAforo.getValueFactory().setValue(Integer.parseInt(evento.getAforo()));
 
-        // Tecnología no tiene "destacado": el CheckBox se desactiva
-        boolean tieneDestacado = posiciones(evento.getCategoria())[DESTACADO] != -1;
-        cbDestacado.setDisable(!tieneDestacado);
+        // Tecnología guarda un "-" en destacado: en ese caso el CheckBox se desactiva
+        cbDestacado.setDisable(evento.getDestacado().equals("-"));
         cbDestacado.setSelected(evento.getDestacado().equals("Sí"));
     }
 
@@ -170,7 +144,8 @@ public class EventosController {
         String ubicacion = Utilidades.limpiar(txtUbicacion.getText());
         String fecha = dpFecha.getValue().toString();
         String aforo = String.valueOf(spAforo.getValue());
-        String destacado = evento.getDestacado();      // si no tiene destacado, se queda en "-"
+
+        String destacado = "-";                         // si no tiene destacado (Tecnología), se queda en "-"
         if (!cbDestacado.isDisabled()) {
             destacado = cbDestacado.isSelected() ? "Sí" : "No";
         }
@@ -201,15 +176,11 @@ public class EventosController {
         // Partimos la línea en columnas, cambiamos las que se pueden modificar y la volvemos a unir.
         // Las demás columnas (descripción, valoraciones...) quedan tal cual.
         String[] c = lineas.get(evento.getNumeroLinea()).split(";", -1);
-        int[] p = posiciones(evento.getCategoria());
-
-        c[p[NOMBRE]] = nombre;
-        c[p[UBICACION]] = ubicacion;
-        c[p[FECHA]] = fecha;
-        c[p[AFORO]] = aforo;
-        if (p[DESTACADO] != -1) {
-            c[p[DESTACADO]] = destacado;
-        }
+        c[0] = nombre;
+        c[2] = ubicacion;
+        c[3] = fecha;
+        c[4] = aforo;
+        c[5] = destacado;
 
         lineas.set(evento.getNumeroLinea(), String.join(";", c));
         Files.write(ruta, lineas, StandardCharsets.UTF_8);

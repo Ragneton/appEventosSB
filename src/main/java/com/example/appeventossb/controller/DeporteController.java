@@ -29,7 +29,7 @@ public class DeporteController {
         cmbTipo.getItems().addAll("Competición", "Torneo", "Exhibición", "Actividad deportiva");
         cmbTipo.setValue("Competición");
 
-        spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 2500, 0, 50));
+        spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 2500, 500, 50));
 
         enlazar(sldInteres, lblInteres);
         enlazar(sldDifusion, lblDifusion);
@@ -79,20 +79,20 @@ public class DeporteController {
         String destacado = cbDestacado.isSelected() ? "Sí" : "No";
 
         String linea = Utilidades.limpiar(txtNombre.getText()) + ";"
-                + Utilidades.limpiar(txtDeporte.getText()) + ";"
                 + cmbTipo.getValue() + ";"
                 + Utilidades.limpiar(txtUbicacion.getText()) + ";"
                 + dpFecha.getValue() + ";"
                 + spAforo.getValue() + ";"
-                + material + ";"
                 + destacado + ";"
+                + Utilidades.limpiar(txtDeporte.getText()) + ";"
+                + material + ";"
                 + Utilidades.limpiar(txtPublicoObj.getText()) + ";"
                 + Utilidades.limpiar(txtDescripcion.getText()) + ";"
                 + (int) sldInteres.getValue() + ";"
                 + (int) sldDifusion.getValue() + ";"
                 + (int) sldOrganizacion.getValue();
 
-        String cabecera = "Nombre;Disciplina;Tipo;Ubicacion;Fecha;Aforo;MaterialEspecifico;Destacado;PublicoObjetivo;Descripcion;Interes;Difusion;Organizacion";
+        String cabecera = "Nombre;Tipo;Ubicacion;Fecha;Aforo;Destacado;Disciplina;MaterialEspecifico;PublicoObjetivo;Descripcion;Interes;Difusion;Organizacion";
 
         // ---- Guardar
         try {

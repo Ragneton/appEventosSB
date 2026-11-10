@@ -1,0 +1,7 @@
+/* Fondo del home view */
+.fondo-home {
+    -fx-background-image: url("fondo.jpg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: cover;
+
+}
