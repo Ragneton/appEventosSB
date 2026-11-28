@@ -25,39 +25,7 @@
 
     <Label styleClass="aviso" text="Selecciona un evento de la tabla para modificarlo" />
 
-    <!-- Desactivado hasta que se selecciona una fila -->
-    <GridPane fx:id="formulario" disable="true" hgap="15.0" vgap="10.0">
-        <Label styleClass="etiqueta" text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-        <TextField fx:id="txtNombre" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-
-        <Label styleClass="etiqueta" text="Ubicación" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-        <TextField fx:id="txtUbicacion" prefWidth="250.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
-
-        <Label styleClass="etiqueta" text="Fecha" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-        <DatePicker fx:id="dpFecha" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-
-        <Label styleClass="etiqueta" text="Aforo" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-        <Spinner fx:id="spAforo" prefWidth="150.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-
-        <CheckBox fx:id="cbDestacado" text="Destacado" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-        <columnConstraints>
-            <ColumnConstraints />
-            <ColumnConstraints />
-            <ColumnConstraints />
-            <ColumnConstraints />
-        </columnConstraints>
-        <rowConstraints>
-            <RowConstraints />
-            <RowConstraints />
-            <RowConstraints />
-        </rowConstraints>
-    </GridPane>
-    <HBox prefHeight="30.0" prefWidth="200.0" spacing="15.0">
-        <children>
-            <Button onAction="#guardarCambios" styleClass="boton-guardar" text="Guardar cambios" />
-            <Button onAction="#cancelar" styleClass="boton-secundario" text="Cancelar" />
-        </children>
-    </HBox>
+    <Button text="Modificar evento" onAction="#modificarEvento" styleClass="boton-guardar"/>
 
     <Label fx:id="lblTotal" styleClass="texto" text="" />
 </VBox>

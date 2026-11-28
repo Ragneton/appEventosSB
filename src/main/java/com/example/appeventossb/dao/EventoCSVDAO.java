@@ -112,24 +112,35 @@ public class EventoCSVDAO {
     }
 
     // Hace lo contrario: al leer el CSV devuelve el texto tal y como lo escribió el usuario
+
     public static String decodificar(String texto) {
         StringBuilder resultado = new StringBuilder();
+
         for (int i = 0; i < texto.length(); i++) {
             char c = texto.charAt(i);
+
             if (c == '\\' && i + 1 < texto.length()) {
-                i++;
-                char siguiente = texto.charAt(i);
+                char siguiente = texto.charAt(i + 1);
+
                 if (siguiente == 'p') {
                     resultado.append(';');
+                    i++;
                 } else if (siguiente == 'n') {
                     resultado.append('\n');
+                    i++;
+                } else if (siguiente == '\\') {
+                    resultado.append('\\');
+                    i++;
                 } else {
-                    resultado.append(siguiente);
+                    // Si no es una secuencia conocida, conservamos la barra
+                    resultado.append('\\');
                 }
             } else {
                 resultado.append(c);
             }
         }
+
         return resultado.toString();
     }
+
 }

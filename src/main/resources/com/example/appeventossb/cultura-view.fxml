@@ -12,61 +12,65 @@
 
     <Label styleClass="titulo" text="Nuevo evento - Cultura" />
 
-    <!-- ============ Formulario ============ -->
-    <GridPane hgap="15.0" vgap="15.0">
-        <!-- Fila 0 -->
-        <Label styleClass="etiqueta" text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-        <TextField fx:id="txtNombre" prefWidth="200.0" promptText="Nombre del evento" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-        <Label styleClass="etiqueta" text="Tipo:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-        <ComboBox fx:id="cmbTipo" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+    <ScrollPane fitToWidth="true" pannable="true" VBox.vgrow="ALWAYS">
+        <content>
+            <!-- ============ Formulario ============ -->
+            <GridPane hgap="15.0" vgap="15.0">
+                <!-- Fila 0 -->
+                <Label styleClass="etiqueta" text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtNombre" prefWidth="200.0" promptText="Nombre del evento" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label styleClass="etiqueta" text="Tipo:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbTipo" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
-        <!-- Fila 1 -->
-        <Label styleClass="etiqueta" text="Ubicación:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-        <TextField fx:id="txtUbicacion" prefWidth="200.0" promptText="Plaza la Alameda" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-        <Label styleClass="etiqueta" text="Fecha:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-        <DatePicker fx:id="dpFecha" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                <!-- Fila 1 -->
+                <Label styleClass="etiqueta" text="Ubicación:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtUbicacion" prefWidth="200.0" promptText="Plaza la Alameda" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label styleClass="etiqueta" text="Fecha:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <DatePicker fx:id="dpFecha" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
 
-        <!-- Fila 2 -->
-        <Label styleClass="etiqueta" text="Aforo:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-        <Spinner fx:id="spAforo" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-        <Label styleClass="etiqueta" text="Público objetivo:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-        <TextField fx:id="txtPublicoObj" prefWidth="200.0" promptText="Público objetivo" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                <!-- Fila 2 -->
+                <Label styleClass="etiqueta" text="Aforo:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Spinner fx:id="spAforo" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label styleClass="etiqueta" text="Público objetivo:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                <TextField fx:id="txtPublicoObj" prefWidth="200.0" promptText="Público objetivo" GridPane.columnIndex="3" GridPane.rowIndex="2" />
 
-        <!-- Fila 3 -->
-        <Label styleClass="etiqueta" text="Modalidad:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-        <ComboBox fx:id="cmbModalidad" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-        <Label styleClass="etiqueta" text="Es gratuito:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
-        <CheckBox fx:id="cbGratis" text="Sí" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                <!-- Fila 3 -->
+                <Label styleClass="etiqueta" text="Modalidad:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <ComboBox fx:id="cmbModalidad" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label styleClass="etiqueta" text="Es gratuito:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                <CheckBox fx:id="cbGratis" text="Sí" GridPane.columnIndex="3" GridPane.rowIndex="3" />
 
-        <!-- Fila 4 -->
-        <Label styleClass="etiqueta" text="Destacado:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-        <CheckBox fx:id="cbDestacado" text="Sí" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                <!-- Fila 4 -->
+                <Label styleClass="etiqueta" text="Destacado:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <CheckBox fx:id="cbDestacado" text="Sí" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-        <!-- Fila 5 -->
-        <Label styleClass="etiqueta" text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
-        <TextArea fx:id="txtDescripcion" prefRowCount="3" promptText="Descripción" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="5" />
+                <!-- Fila 5 -->
+                <Label styleClass="etiqueta" text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <TextArea fx:id="txtDescripcion" prefRowCount="3" promptText="Descripción" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="5" />
 
-        <!-- Imagen: no ocupa celda y flota a la derecha -->
-        <ImageView fitHeight="200.0" fitWidth="200.0" layoutX="670.0" layoutY="0.0" managed="false" preserveRatio="true">
-            <image>
-                <Image url="@cultura.jpg" />
-            </image>
-        </ImageView>
-        <columnConstraints>
-            <ColumnConstraints />
-            <ColumnConstraints />
-            <ColumnConstraints />
-            <ColumnConstraints />
-        </columnConstraints>
-        <rowConstraints>
-            <RowConstraints />
-            <RowConstraints />
-            <RowConstraints />
-            <RowConstraints />
-            <RowConstraints />
-            <RowConstraints />
-        </rowConstraints>
-    </GridPane>
+                <!-- Imagen: no ocupa celda y flota a la derecha -->
+                <ImageView fitHeight="200.0" fitWidth="200.0" layoutX="670.0" layoutY="0.0" managed="false" preserveRatio="true">
+                    <image>
+                        <Image url="@cultura.jpg" />
+                    </image>
+                </ImageView>
+                <columnConstraints>
+                    <ColumnConstraints />
+                    <ColumnConstraints />
+                    <ColumnConstraints />
+                    <ColumnConstraints />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+        </content>
+    </ScrollPane>
 
     <!-- ============ Valoraciones ============ -->
     <Label styleClass="subtitulo" text="Valoraciones previas (1-10)" />

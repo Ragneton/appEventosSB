@@ -33,7 +33,7 @@ public class CulturaController {
         Utilidades.prepararCombo(cmbModalidad, "Presencial", "Online", "Híbrido");
 
         Utilidades.prepararFecha(dpFecha);
-        Utilidades.prepararAforo(spAforo, 5000);
+        Utilidades.prepararAforo(spAforo, 100000);
 
         Utilidades.enlazar(sldInteres, lblInteres);
         Utilidades.enlazar(sldDifusion, lblDifusion);
