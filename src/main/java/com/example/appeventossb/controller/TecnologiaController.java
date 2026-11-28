@@ -1,12 +1,15 @@
 package com.example.appeventossb.controller;
 
 import com.example.appeventossb.Utilidades;
+import com.example.appeventossb.dao.EventoCSVDAO;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 import java.io.IOException;
 
 public class TecnologiaController {
+    private final EventoCSVDAO dao = new EventoCSVDAO();
+
 
     @FXML private TextField txtNombre;
     @FXML private ComboBox<String> cmbTipo;
@@ -69,6 +72,15 @@ public class TecnologiaController {
         if (dpFecha.getValue() == null) {
             errores.append("- Debes elegir una fecha\n");
         }
+        if (cmbTipo.getValue() == null) {
+            errores.append("- Debes elegir un tipo\n");
+        }
+        if (cmbNivel.getValue() == null) {
+            errores.append("- Debes elegir un nivel\n");
+        }
+        if (cmbModalidad.getValue() == null) {
+            errores.append("- Debes elegir una modalidad\n");
+        }
         if (spAforo.getValue() <= 0) {
             errores.append("- El aforo debe ser mayor que 0\n");
         }
@@ -107,7 +119,7 @@ public class TecnologiaController {
 
         // ---- Guardar
         try {
-            Utilidades.guardarEnCsv("tecnologia.csv", cabecera, linea);
+            dao.guardar(EventoCSVDAO.TECNOLOGIA, cabecera, linea);
             Utilidades.mostrarAlerta(Alert.AlertType.INFORMATION, "Guardado", "El evento se ha guardado correctamente.");
             limpiar();
         } catch (IOException ex) {
@@ -118,14 +130,14 @@ public class TecnologiaController {
     @FXML
     private void limpiar() {
         txtNombre.clear();
-        cmbTipo.setValue("Charla");
+        cmbTipo.setValue(null);
         txtTematica.clear();
-        cmbNivel.setValue("Intermedio");
+        cmbNivel.setValue(null);
         txtUbicacion.clear();
         dpFecha.setValue(null);
         spAforo.getValueFactory().setValue(500);
         cbInscripcionPre.setSelected(false);
-        cmbModalidad.setValue("Presencial");
+        cmbModalidad.setValue(null);
         txtPublicoObj.clear();
         txtDescripcion.clear();
         sldInteres.setValue(5);

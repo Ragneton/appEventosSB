@@ -1,12 +1,15 @@
 package com.example.appeventossb.controller;
 
 import com.example.appeventossb.Utilidades;
+import com.example.appeventossb.dao.EventoCSVDAO;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 import java.io.IOException;
 
 public class DeporteController {
+    private final EventoCSVDAO dao = new EventoCSVDAO();
+
     @FXML private TextField txtNombre;
     @FXML private TextField txtDeporte;
     @FXML private ComboBox<String> cmbTipo;
@@ -61,6 +64,9 @@ public class DeporteController {
         if (dpFecha.getValue() == null) {
             errores.append("- Debes elegir una fecha\n");
         }
+        if (cmbTipo.getValue() == null) {
+            errores.append("- Debes elegir un tipo\n");
+        }
         if (spAforo.getValue() <= 0) {
             errores.append("- El aforo debe ser mayor que 0\n");
         }
@@ -98,7 +104,7 @@ public class DeporteController {
 
         // ---- Guardar
         try {
-            Utilidades.guardarEnCsv("deporte.csv", cabecera, linea);
+            dao.guardar(EventoCSVDAO.DEPORTE, cabecera, linea);
             Utilidades.mostrarAlerta(Alert.AlertType.INFORMATION, "Guardado", "El evento se ha guardado correctamente.");
             limpiar();
         } catch (IOException ex) {
@@ -110,7 +116,7 @@ public class DeporteController {
     private void limpiar() {
         txtNombre.clear();
         txtDeporte.clear();
-        cmbTipo.setValue("Competición");
+        cmbTipo.setValue(null);
         txtUbicacion.clear();
         dpFecha.setValue(null);
         spAforo.getValueFactory().setValue(500);

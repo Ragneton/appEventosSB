@@ -1,12 +1,15 @@
 package com.example.appeventossb.controller;
 
 import com.example.appeventossb.Utilidades;
+import com.example.appeventossb.dao.EventoCSVDAO;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 import java.io.IOException;
 
 public class CulturaController {
+    private final EventoCSVDAO dao = new EventoCSVDAO();
+
     @FXML private TextField txtNombre;
     @FXML private ComboBox<String> cmbTipo;
     @FXML private TextField txtUbicacion;
@@ -61,6 +64,12 @@ public class CulturaController {
         if (dpFecha.getValue() == null) {
             errores.append("- Debes elegir una fecha\n");
         }
+        if (cmbTipo.getValue() == null) {
+            errores.append("- Debes elegir un tipo\n");
+        }
+        if (cmbModalidad.getValue() == null) {
+            errores.append("- Debes elegir una modalidad\n");
+        }
         if (spAforo.getValue() <= 0) {
             errores.append("- El aforo debe ser mayor que 0\n");
         }
@@ -98,7 +107,7 @@ public class CulturaController {
 
         // ---- Guardar
         try {
-            Utilidades.guardarEnCsv("cultura.csv", cabecera, linea);
+            dao.guardar(EventoCSVDAO.CULTURA, cabecera, linea);
             Utilidades.mostrarAlerta(Alert.AlertType.INFORMATION, "Guardado", "El evento se ha guardado correctamente.");
             limpiar();
         } catch (IOException ex) {
@@ -109,12 +118,12 @@ public class CulturaController {
     @FXML
     private void limpiar() {
         txtNombre.clear();
-        cmbTipo.setValue("Exposición");
+        cmbTipo.setValue(null);
         txtUbicacion.clear();
         dpFecha.setValue(null);
         spAforo.getValueFactory().setValue(500);
         txtPublicoObj.clear();
-        cmbModalidad.setValue("Presencial");
+        cmbModalidad.setValue(null);
         cbGratis.setSelected(false);
         cbDestacado.setSelected(false);
         txtDescripcion.clear();

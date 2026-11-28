@@ -2,6 +2,7 @@ package com.example.appeventossb.controller;
 
 import com.example.appeventossb.Utilidades;
 import com.example.appeventossb.model.Evento;
+import com.example.appeventossb.dao.EventoCSVDAO;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -10,17 +11,12 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.LocalDate;
-import java.util.List;
 
 public class EventosController {
 
-    // Todas las líneas de los CSV empiezan igual:
-    //   posición 0 = Nombre, 1 = Tipo, 2 = Ubicación, 3 = Fecha, 4 = Aforo, 5 = Destacado
-    // Lo que va después (descripción, valoraciones...) cambia según la categoría y aquí no se toca.
+    // El DAO es quien lee y escribe los CSV
+    private final EventoCSVDAO dao = new EventoCSVDAO();
 
     // ---- Tabla
     @FXML private TableView<Evento> tablaEventos;
@@ -44,22 +40,23 @@ public class EventosController {
     @FXML
     public void initialize() {
         // Qué dato del Evento muestra cada columna
-        colCategoria.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCategoria()));
-        colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
-        colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
-        colUbicacion.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getUbicacion()));
-        colFecha.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFecha()));
-        colAforo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAforo()));
-        colDestacado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDestacado()));
+        colCategoria.setCellValueFactory(fila -> new SimpleStringProperty(fila.getValue().getCategoria()));
+        colNombre.setCellValueFactory(fila -> new SimpleStringProperty(fila.getValue().getNombre()));
+        colTipo.setCellValueFactory(fila -> new SimpleStringProperty(fila.getValue().getTipo()));
+        colUbicacion.setCellValueFactory(fila -> new SimpleStringProperty(fila.getValue().getUbicacion()));
+        colFecha.setCellValueFactory(fila -> new SimpleStringProperty(fila.getValue().getFecha()));
+        colAforo.setCellValueFactory(fila -> new SimpleStringProperty(fila.getValue().getAforo()));
+        colDestacado.setCellValueFactory(fila -> new SimpleStringProperty(fila.getValue().getDestacado()));
 
         spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 100000, 500, 50));
 
-        // Leemos los cuatro CSV y metemos todos los eventos en una misma lista
+        // Le pedimos los eventos al DAO y los metemos en la tabla
         ObservableList<Evento> eventos = FXCollections.observableArrayList();
-        leerCsv(eventos, "musica.csv", "Música");
-        leerCsv(eventos, "tecnologia.csv", "Tecnología");
-        leerCsv(eventos, "deporte.csv", "Deporte");
-        leerCsv(eventos, "cultura.csv", "Cultura");
+        try {
+            eventos.addAll(dao.leerTodos());
+        } catch (IOException e) {
+            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudieron leer los eventos: " + e.getMessage());
+        }
 
         tablaEventos.setItems(eventos);
         lblTotal.setText("Total de eventos: " + eventos.size());
@@ -67,30 +64,6 @@ public class EventosController {
         // Cada vez que se selecciona otra fila (o ninguna), se actualiza el formulario
         tablaEventos.getSelectionModel().selectedItemProperty()
                 .addListener((obs, viejo, nuevo) -> mostrarEnFormulario(nuevo));
-    }
-
-    // Lee un CSV y crea un Evento por cada línea
-    private void leerCsv(ObservableList<Evento> destino, String archivo, String categoria) {
-        Path ruta = Path.of(archivo);
-        if (Files.notExists(ruta)) {
-            return;   // todavía no se ha guardado ningún evento de esa categoría
-        }
-
-        try {
-            List<String> lineas = Files.readAllLines(ruta, StandardCharsets.UTF_8);
-
-            for (int i = 1; i < lineas.size(); i++) {      // i = 1 salta la cabecera
-                if (lineas.get(i).isBlank()) {
-                    continue;
-                }
-                String[] c = lineas.get(i).split(";", -1);
-
-                // Guardamos también el archivo y el número de línea para poder modificarla después
-                destino.add(new Evento(categoria, archivo, i, c[0], c[1], c[2], c[3], c[4], c[5]));
-            }
-        } catch (IOException e) {
-            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo leer " + archivo + ": " + e.getMessage());
-        }
     }
 
     // Rellena el formulario con el evento seleccionado (o lo desactiva si no hay ninguno)
@@ -139,51 +112,25 @@ public class EventosController {
             return;
         }
 
-        // ---- Nuevos valores
-        String nombre = Utilidades.limpiar(txtNombre.getText());
-        String ubicacion = Utilidades.limpiar(txtUbicacion.getText());
-        String fecha = dpFecha.getValue().toString();
-        String aforo = String.valueOf(spAforo.getValue());
+        // ---- Ponemos los nuevos valores en el Evento
+        evento.setNombre(Utilidades.limpiar(txtNombre.getText()));
+        evento.setUbicacion(Utilidades.limpiar(txtUbicacion.getText()));
+        evento.setFecha(dpFecha.getValue().toString());
+        evento.setAforo(String.valueOf(spAforo.getValue()));
 
-        String destacado = "-";                         // si no tiene destacado (Tecnología), se queda en "-"
+        // Si no tiene destacado (Tecnología) se queda en "-"
         if (!cbDestacado.isDisabled()) {
-            destacado = cbDestacado.isSelected() ? "Sí" : "No";
+            evento.setDestacado(cbDestacado.isSelected() ? "Sí" : "No");
         }
 
-        // ---- Guardar primero en el CSV y, si sale bien, actualizar la tabla
+        // ---- El DAO escribe el cambio en el CSV
         try {
-            actualizarLineaCsv(evento, nombre, ubicacion, fecha, aforo, destacado);
-
-            evento.setNombre(nombre);
-            evento.setUbicacion(ubicacion);
-            evento.setFecha(fecha);
-            evento.setAforo(aforo);
-            evento.setDestacado(destacado);
+            dao.modificar(evento);
             tablaEventos.refresh();
-
             Utilidades.mostrarAlerta(Alert.AlertType.INFORMATION, "Guardado", "El evento se ha modificado correctamente.");
         } catch (IOException e) {
             Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo guardar: " + e.getMessage());
         }
-    }
-
-    // Cambia SOLO la línea de este evento dentro de su CSV (no añade ninguna línea nueva)
-    private void actualizarLineaCsv(Evento evento, String nombre, String ubicacion, String fecha,
-                                    String aforo, String destacado) throws IOException {
-        Path ruta = Path.of(evento.getArchivo());
-        List<String> lineas = Files.readAllLines(ruta, StandardCharsets.UTF_8);
-
-        // Partimos la línea en columnas, cambiamos las que se pueden modificar y la volvemos a unir.
-        // Las demás columnas (descripción, valoraciones...) quedan tal cual.
-        String[] c = lineas.get(evento.getNumeroLinea()).split(";", -1);
-        c[0] = nombre;
-        c[2] = ubicacion;
-        c[3] = fecha;
-        c[4] = aforo;
-        c[5] = destacado;
-
-        lineas.set(evento.getNumeroLinea(), String.join(";", c));
-        Files.write(ruta, lineas, StandardCharsets.UTF_8);
     }
 
     @FXML

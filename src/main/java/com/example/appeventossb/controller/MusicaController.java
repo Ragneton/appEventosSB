@@ -1,12 +1,14 @@
 package com.example.appeventossb.controller;
 
 import com.example.appeventossb.Utilidades;
+import com.example.appeventossb.dao.EventoCSVDAO;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 import java.io.IOException;
 
 public class MusicaController {
+    private final EventoCSVDAO dao = new EventoCSVDAO();
 
     // Cada campo se llama igual que su fx:id del FXML
     @FXML private TextField txtNombre;
@@ -45,7 +47,6 @@ public class MusicaController {
         enlazar(sldOrganizacion, lblOrganizacion);
     }
 
-
     // Cada vez que se mueve el slider, actualiza el número de al lado
     private void enlazar(Slider slider, Label etiqueta) {
         slider.valueProperty().addListener((obs, viejo, nuevo) ->
@@ -65,6 +66,12 @@ public class MusicaController {
         }
         if (dpFecha.getValue() == null) {
             errores.append("- Debes elegir una fecha\n");
+        }
+        if (cmbTipo.getValue() == null) {
+            errores.append("- Debes elegir un tipo\n");
+        }
+        if (cmbPublico.getValue() == null) {
+            errores.append("- Debes elegir un público\n");
         }
         if (spAforo.getValue() <= 0) {
             errores.append("- El aforo debe ser mayor que 0\n");
@@ -98,7 +105,7 @@ public class MusicaController {
         String cabecera = "Nombre;Tipo;Ubicacion;Fecha;Aforo;Destacado;Publico;Modalidad;Descripcion;Interes;Difusion;Organizacion";
         // ---- Guardar
         try {
-            Utilidades.guardarEnCsv("musica.csv", cabecera, linea);
+            dao.guardar(EventoCSVDAO.MUSICA, cabecera, linea);
             Utilidades.mostrarAlerta(Alert.AlertType.INFORMATION, "Guardado", "El evento se ha guardado correctamente.");
             limpiar();
         } catch (IOException ex) {
@@ -111,8 +118,8 @@ public class MusicaController {
         txtNombre.clear();
         txtUbicacion.clear();
         txtDescripcion.clear();
-        cmbTipo.setValue("Concierto");
-        cmbPublico.setValue("Todos los públicos");
+        cmbTipo.setValue(null);
+        cmbPublico.setValue(null);
         dpFecha.setValue(null);
         spAforo.getValueFactory().setValue(500);
         rbPresencial.setSelected(true);
