@@ -29,22 +29,14 @@ public class DeporteController {
 
     @FXML
     public void initialize() {
-        cmbTipo.getItems().addAll("Competición", "Torneo", "Exhibición", "Actividad deportiva");
-        cmbTipo.setPromptText("Elige una opción");
+        Utilidades.prepararCombo(cmbTipo, "Competición", "Torneo", "Exhibición", "Actividad deportiva");
 
-        dpFecha.setEditable(false);
+        Utilidades.prepararFecha(dpFecha);
+        Utilidades.prepararAforo(spAforo, 2500);
 
-        spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 2500, 500, 50));
-
-        enlazar(sldInteres, lblInteres);
-        enlazar(sldDifusion, lblDifusion);
-        enlazar(sldOrganizacion, lblOrganizacion);
-    }
-
-    // Cada vez que se mueve el slider, actualiza el número de al lado
-    private void enlazar(Slider slider, Label etiqueta) {
-        slider.valueProperty().addListener((obs, viejo, nuevo) ->
-                etiqueta.setText(String.valueOf(nuevo.intValue())));
+        Utilidades.enlazar(sldInteres, lblInteres);
+        Utilidades.enlazar(sldDifusion, lblDifusion);
+        Utilidades.enlazar(sldOrganizacion, lblOrganizacion);
     }
 
     @FXML
@@ -86,16 +78,16 @@ public class DeporteController {
         String material = cbMaterialEspecifico.isSelected() ? "Sí" : "No";
         String destacado = cbDestacado.isSelected() ? "Sí" : "No";
 
-        String linea = Utilidades.limpiar(txtNombre.getText()) + ";"
+        String linea = EventoCSVDAO.codificar(txtNombre.getText()) + ";"
                 + cmbTipo.getValue() + ";"
-                + Utilidades.limpiar(txtUbicacion.getText()) + ";"
+                + EventoCSVDAO.codificar(txtUbicacion.getText()) + ";"
                 + dpFecha.getValue() + ";"
                 + spAforo.getValue() + ";"
                 + destacado + ";"
-                + Utilidades.limpiar(txtDeporte.getText()) + ";"
+                + EventoCSVDAO.codificar(txtDeporte.getText()) + ";"
                 + material + ";"
-                + Utilidades.limpiar(txtPublicoObj.getText()) + ";"
-                + Utilidades.limpiar(txtDescripcion.getText()) + ";"
+                + EventoCSVDAO.codificar(txtPublicoObj.getText()) + ";"
+                + EventoCSVDAO.codificar(txtDescripcion.getText()) + ";"
                 + (int) sldInteres.getValue() + ";"
                 + (int) sldDifusion.getValue() + ";"
                 + (int) sldOrganizacion.getValue();

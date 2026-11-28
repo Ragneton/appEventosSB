@@ -31,26 +31,15 @@ public class MusicaController {
     // Se ejecuta solo al cargar la vista: rellena listas y conecta sliders
     @FXML
     public void initialize() {
-        cmbTipo.getItems().addAll("Concierto", "Festival", "Recital");
-        cmbTipo.setPromptText("Elige una opción");
+        Utilidades.prepararCombo(cmbTipo, "Concierto", "Festival", "Recital");
+        Utilidades.prepararCombo(cmbPublico, "Todos los públicos", "Adultos", "Jóvenes", "Infantil");
 
-        cmbPublico.getItems().addAll("Todos los públicos", "Adultos", "Jóvenes", "Infantil");
-        cmbPublico.setPromptText("Elige una opción");
+        Utilidades.prepararFecha(dpFecha);
+        Utilidades.prepararAforo(spAforo, 100000);
 
-        //Esto hace que en el campo de la fecha no se pueda escribir
-        dpFecha.setEditable(false);
-
-        spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 100000, 500, 50));
-
-        enlazar(sldInteres, lblInteres);
-        enlazar(sldDifusion, lblDifusion);
-        enlazar(sldOrganizacion, lblOrganizacion);
-    }
-
-    // Cada vez que se mueve el slider, actualiza el número de al lado
-    private void enlazar(Slider slider, Label etiqueta) {
-        slider.valueProperty().addListener((obs, viejo, nuevo) ->
-                etiqueta.setText(String.valueOf(nuevo.intValue())));
+        Utilidades.enlazar(sldInteres, lblInteres);
+        Utilidades.enlazar(sldDifusion, lblDifusion);
+        Utilidades.enlazar(sldOrganizacion, lblOrganizacion);
     }
 
     @FXML
@@ -89,20 +78,21 @@ public class MusicaController {
         RadioButton modalidad = (RadioButton) grupoModalidad.getSelectedToggle();
         String destacado = cbDestacado.isSelected() ? "Sí" : "No";
 
-        String linea = Utilidades.limpiar(txtNombre.getText()) + ";"
+        String linea = EventoCSVDAO.codificar(txtNombre.getText()) + ";"
                 + cmbTipo.getValue() + ";"
-                + Utilidades.limpiar(txtUbicacion.getText()) + ";"
+                + EventoCSVDAO.codificar(txtUbicacion.getText()) + ";"
                 + dpFecha.getValue() + ";"
                 + spAforo.getValue() + ";"
                 + destacado + ";"
                 + cmbPublico.getValue() + ";"
                 + modalidad.getText() + ";"
-                + Utilidades.limpiar(txtDescripcion.getText()) + ";"
+                + EventoCSVDAO.codificar(txtDescripcion.getText()) + ";"
                 + (int) sldInteres.getValue() + ";"
                 + (int) sldDifusion.getValue() + ";"
                 + (int) sldOrganizacion.getValue();
 
         String cabecera = "Nombre;Tipo;Ubicacion;Fecha;Aforo;Destacado;Publico;Modalidad;Descripcion;Interes;Difusion;Organizacion";
+
         // ---- Guardar
         try {
             dao.guardar(EventoCSVDAO.MUSICA, cabecera, linea);

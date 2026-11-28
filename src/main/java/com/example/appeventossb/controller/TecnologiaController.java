@@ -10,7 +10,6 @@ import java.io.IOException;
 public class TecnologiaController {
     private final EventoCSVDAO dao = new EventoCSVDAO();
 
-
     @FXML private TextField txtNombre;
     @FXML private ComboBox<String> cmbTipo;
     @FXML private TextField txtTematica;
@@ -31,28 +30,16 @@ public class TecnologiaController {
 
     @FXML
     public void initialize() {
-        cmbTipo.getItems().addAll("Charla", "Taller", "Feria", "Jornada", "Hackaton");
-        cmbTipo.setPromptText("Elige una opción");
+        Utilidades.prepararCombo(cmbTipo, "Charla", "Taller", "Feria", "Jornada", "Hackaton");
+        Utilidades.prepararCombo(cmbNivel, "Principiante", "Intermedio", "Avanzado");
+        Utilidades.prepararCombo(cmbModalidad, "Presencial", "Online", "Híbrido");
 
-        cmbNivel.getItems().addAll("Principiante", "Intermedio", "Avanzado");
-        cmbNivel.setPromptText("Elige una opción");
+        Utilidades.prepararFecha(dpFecha);
+        Utilidades.prepararAforo(spAforo, 5000);
 
-        cmbModalidad.getItems().addAll("Presencial", "Online", "Híbrido");
-        cmbModalidad.setPromptText("");
-        cmbModalidad.setPromptText("");
-
-        dpFecha.setEditable(false);
-
-        spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 5000, 500, 50));
-
-        enlazar(sldInteres, lblInteres);
-        enlazar(sldDifusion, lblDifusion);
-        enlazar(sldOrganizacion, lblOrganizacion);
-    }
-
-    // Cada vez que se mueve el slider, actualiza el número de al lado
-    private void enlazar(Slider slider, Label etiqueta) {
-        slider.valueProperty().addListener((obs, viejo, nuevo) -> etiqueta.setText(String.valueOf(nuevo.intValue())));
+        Utilidades.enlazar(sldInteres, lblInteres);
+        Utilidades.enlazar(sldDifusion, lblDifusion);
+        Utilidades.enlazar(sldOrganizacion, lblOrganizacion);
     }
 
     @FXML
@@ -99,18 +86,18 @@ public class TecnologiaController {
         // ---- Línea del CSV
         String inscripcion = cbInscripcionPre.isSelected() ? "Sí" : "No";
 
-        String linea = Utilidades.limpiar(txtNombre.getText()) + ";"
+        String linea = EventoCSVDAO.codificar(txtNombre.getText()) + ";"
                 + cmbTipo.getValue() + ";"
-                + Utilidades.limpiar(txtUbicacion.getText()) + ";"
+                + EventoCSVDAO.codificar(txtUbicacion.getText()) + ";"
                 + dpFecha.getValue() + ";"
                 + spAforo.getValue() + ";"
                 + "-" + ";"                       // Tecnología no tiene "destacado"
-                + Utilidades.limpiar(txtTematica.getText()) + ";"
+                + EventoCSVDAO.codificar(txtTematica.getText()) + ";"
                 + cmbNivel.getValue() + ";"
                 + inscripcion + ";"
                 + cmbModalidad.getValue() + ";"
-                + Utilidades.limpiar(txtPublicoObj.getText()) + ";"
-                + Utilidades.limpiar(txtDescripcion.getText()) + ";"
+                + EventoCSVDAO.codificar(txtPublicoObj.getText()) + ";"
+                + EventoCSVDAO.codificar(txtDescripcion.getText()) + ";"
                 + (int) sldInteres.getValue() + ";"
                 + (int) sldDifusion.getValue() + ";"
                 + (int) sldOrganizacion.getValue();

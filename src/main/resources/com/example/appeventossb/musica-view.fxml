@@ -37,12 +37,12 @@
                     <ToggleGroup fx:id="grupoModalidad" />
                 </toggleGroup>
             </RadioButton>
-            <RadioButton fx:id="rbOnline" text="Online">
+            <RadioButton text="Online">
                 <toggleGroup>
                     <fx:reference source="grupoModalidad" />
                 </toggleGroup>
             </RadioButton>
-            <RadioButton fx:id="rbHibrido" text="Híbrido">
+            <RadioButton text="Híbrido">
                 <toggleGroup>
                     <fx:reference source="grupoModalidad" />
                 </toggleGroup>

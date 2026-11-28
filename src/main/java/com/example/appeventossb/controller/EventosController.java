@@ -48,7 +48,8 @@ public class EventosController {
         colAforo.setCellValueFactory(fila -> new SimpleStringProperty(fila.getValue().getAforo()));
         colDestacado.setCellValueFactory(fila -> new SimpleStringProperty(fila.getValue().getDestacado()));
 
-        spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 100000, 500, 50));
+        Utilidades.prepararFecha(dpFecha);
+        Utilidades.prepararAforo(spAforo, 100000);
 
         // Le pedimos los eventos al DAO y los metemos en la tabla
         ObservableList<Evento> eventos = FXCollections.observableArrayList();
@@ -113,8 +114,8 @@ public class EventosController {
         }
 
         // ---- Ponemos los nuevos valores en el Evento
-        evento.setNombre(Utilidades.limpiar(txtNombre.getText()));
-        evento.setUbicacion(Utilidades.limpiar(txtUbicacion.getText()));
+        evento.setNombre(txtNombre.getText());
+        evento.setUbicacion(txtUbicacion.getText());
         evento.setFecha(dpFecha.getValue().toString());
         evento.setAforo(String.valueOf(spAforo.getValue()));
 

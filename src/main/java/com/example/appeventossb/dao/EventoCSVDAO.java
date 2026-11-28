@@ -11,7 +11,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO = Data Access Object. Es la ÚNICA clase que lee y escribe los ficheros CSV.
+// Es la clase que lee y escribe los ficheros CSV.
 // Los controladores no saben cómo se guardan los datos: solo le piden al DAO que guarde, lea o modifique.
 public class EventoCSVDAO {
 
@@ -29,7 +29,7 @@ public class EventoCSVDAO {
     private static final int AFORO = 4;
     private static final int DESTACADO = 5;
 
-    // ===================== 1. GUARDAR un evento nuevo =====================
+    // 1. GUARDAR un evento nuevo
 
     // Añade una línea al final del archivo. Si el archivo es nuevo, escribe antes la cabecera
     public void guardar(String archivo, String cabecera, String linea) throws IOException {
@@ -44,7 +44,7 @@ public class EventoCSVDAO {
         }
     }
 
-    // ===================== 2. LEER todos los eventos =====================
+    // 2. LEER todos los eventos
 
     // Lee los cuatro CSV y devuelve todos los eventos juntos
     public List<Evento> leerTodos() throws IOException {
@@ -73,12 +73,12 @@ public class EventoCSVDAO {
 
             // Guardamos también el archivo y el número de línea para poder modificarla después
             destino.add(new Evento(categoria, archivo, i,
-                    columnas[NOMBRE], columnas[TIPO], columnas[UBICACION],
+                    decodificar(columnas[NOMBRE]), columnas[TIPO], decodificar(columnas[UBICACION]),
                     columnas[FECHA], columnas[AFORO], columnas[DESTACADO]));
         }
     }
 
-    // ===================== 3. MODIFICAR un evento existente =====================
+    // 3. MODIFICAR un evento existente
 
     // Cambia SOLO la línea de este evento dentro de su CSV (no añade ninguna línea nueva).
     // Escribe en el CSV los valores que tenga ahora el Evento.
@@ -89,13 +89,47 @@ public class EventoCSVDAO {
         // Partimos la línea en columnas, cambiamos las que se pueden modificar y la volvemos a unir.
         // Las demás columnas (descripción, valoraciones...) quedan tal cual.
         String[] columnas = lineas.get(evento.getNumeroLinea()).split(";", -1);
-        columnas[NOMBRE] = evento.getNombre();
-        columnas[UBICACION] = evento.getUbicacion();
+        columnas[NOMBRE] = codificar(evento.getNombre());
+        columnas[UBICACION] = codificar(evento.getUbicacion());
         columnas[FECHA] = evento.getFecha();
         columnas[AFORO] = evento.getAforo();
         columnas[DESTACADO] = evento.getDestacado();
 
         lineas.set(evento.getNumeroLinea(), String.join(";", columnas));
         Files.write(ruta, lineas, StandardCharsets.UTF_8);
+    }
+
+    // 4. Textos con caracteres especiales
+
+    // El ; separa las columnas y el salto de línea separa los eventos, así que si el usuario
+    // los escribe hay que guardarlos "disfrazados" para no perderlos ni romper el CSV:
+    //   \ -> \\      ; -> \p      salto de línea -> \n
+    public static String codificar(String texto) {
+        return texto.replace("\\", "\\\\")
+                .replace(";", "\\p")
+                .replace("\r", "")
+                .replace("\n", "\\n");
+    }
+
+    // Hace lo contrario: al leer el CSV devuelve el texto tal y como lo escribió el usuario
+    public static String decodificar(String texto) {
+        StringBuilder resultado = new StringBuilder();
+        for (int i = 0; i < texto.length(); i++) {
+            char c = texto.charAt(i);
+            if (c == '\\' && i + 1 < texto.length()) {
+                i++;
+                char siguiente = texto.charAt(i);
+                if (siguiente == 'p') {
+                    resultado.append(';');
+                } else if (siguiente == 'n') {
+                    resultado.append('\n');
+                } else {
+                    resultado.append(siguiente);
+                }
+            } else {
+                resultado.append(c);
+            }
+        }
+        return resultado.toString();
     }
 }

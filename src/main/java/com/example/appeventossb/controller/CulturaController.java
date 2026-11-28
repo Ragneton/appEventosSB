@@ -29,25 +29,15 @@ public class CulturaController {
 
     @FXML
     public void initialize() {
-        cmbTipo.getItems().addAll("Exposición", "Teatro", "Cine", "Feria", "Encuentro cultural");
-        cmbTipo.setPromptText("Elige una opción");
+        Utilidades.prepararCombo(cmbTipo, "Exposición", "Teatro", "Cine", "Feria", "Encuentro cultural");
+        Utilidades.prepararCombo(cmbModalidad, "Presencial", "Online", "Híbrido");
 
-        cmbModalidad.getItems().addAll("Presencial", "Online", "Híbrido");
-        cmbModalidad.setPromptText("Elige una opción");
+        Utilidades.prepararFecha(dpFecha);
+        Utilidades.prepararAforo(spAforo, 5000);
 
-        dpFecha.setEditable(false);
-
-        spAforo.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 5000, 500, 50));
-
-        enlazar(sldInteres, lblInteres);
-        enlazar(sldDifusion, lblDifusion);
-        enlazar(sldOrganizacion, lblOrganizacion);
-    }
-
-    // Cada vez que se mueve el slider, actualiza el número de al lado
-    private void enlazar(Slider slider, Label etiqueta) {
-        slider.valueProperty().addListener((obs, viejo, nuevo) ->
-                etiqueta.setText(String.valueOf(nuevo.intValue())));
+        Utilidades.enlazar(sldInteres, lblInteres);
+        Utilidades.enlazar(sldDifusion, lblDifusion);
+        Utilidades.enlazar(sldOrganizacion, lblOrganizacion);
     }
 
     @FXML
@@ -89,16 +79,16 @@ public class CulturaController {
         String gratis = cbGratis.isSelected() ? "Sí" : "No";
         String destacado = cbDestacado.isSelected() ? "Sí" : "No";
 
-        String linea = Utilidades.limpiar(txtNombre.getText()) + ";"
+        String linea = EventoCSVDAO.codificar(txtNombre.getText()) + ";"
                 + cmbTipo.getValue() + ";"
-                + Utilidades.limpiar(txtUbicacion.getText()) + ";"
+                + EventoCSVDAO.codificar(txtUbicacion.getText()) + ";"
                 + dpFecha.getValue() + ";"
                 + spAforo.getValue() + ";"
                 + destacado + ";"
-                + Utilidades.limpiar(txtPublicoObj.getText()) + ";"
+                + EventoCSVDAO.codificar(txtPublicoObj.getText()) + ";"
                 + cmbModalidad.getValue() + ";"
                 + gratis + ";"
-                + Utilidades.limpiar(txtDescripcion.getText()) + ";"
+                + EventoCSVDAO.codificar(txtDescripcion.getText()) + ";"
                 + (int) sldInteres.getValue() + ";"
                 + (int) sldDifusion.getValue() + ";"
                 + (int) sldOrganizacion.getValue();
