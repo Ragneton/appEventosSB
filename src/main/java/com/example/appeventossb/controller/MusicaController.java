@@ -42,6 +42,11 @@ public class MusicaController {
 
         Utilidades.enlazar(sldDifusion, lblDifusion);
         Utilidades.enlazar(sldOrganizacion, lblOrganizacion);
+
+        // Comprobacion de que esta conectado realmente
+        campoNombre.setOnValidacion(event -> {
+            System.out.println("Se ha validado el nombre del evento.");
+        });
     }
 
     @FXML
