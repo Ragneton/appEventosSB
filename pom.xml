@@ -38,6 +38,13 @@
             <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
+
+        <!-- Dependencias de Componentes -->
+        <dependency>
+            <groupId>org.example</groupId>
+            <artifactId>Componentes_AgueraDaniel</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
     </dependencies>
 
     <build>

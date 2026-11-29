@@ -4,6 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import org.example.componentes.*?>
 
 <VBox spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.controller.MusicaController">
     <padding>
@@ -17,9 +18,9 @@
 
         <!-- Fila 0 -->
         <Label styleClass="etiqueta" text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-        <TextField fx:id="txtNombre" prefWidth="200.0" promptText="Nombre del concierto" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <CampoTextoValidado fx:id="campoNombre" prefWidth="300.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
         <Label styleClass="etiqueta" text="Tipo:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-        <ComboBox fx:id="cmbTipo" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+        <SelectorCategoria fx:id="cmbTipo" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
         <!-- Fila 1 -->
         <Label styleClass="etiqueta" text="Lugar:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
@@ -60,11 +61,24 @@
         <TextArea fx:id="txtDescripcion" prefRowCount="3" promptText="Descripción" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4" />
 
         <!-- Imagen: no ocupa celda y flota a la derecha -->
-        <ImageView fitHeight="200.0" fitWidth="200.0" layoutX="650.0" layoutY="0.0" managed="false" preserveRatio="true">
+        <ImageView fitHeight="200.0" fitWidth="200.0" layoutX="700.0" layoutY="0.0" managed="false" preserveRatio="true">
             <image>
                 <Image url="@Marenostrum-Fuengirola.jpg" />
             </image>
         </ImageView>
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
     </GridPane>
 
     <!-- ============ Valoraciones ============ -->
@@ -72,8 +86,7 @@
 
     <GridPane hgap="15.0" vgap="15.0">
         <Label text="Interés esperado:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-        <Slider fx:id="sldInteres" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" prefWidth="350.0" snapToTicks="true" value="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-        <Label fx:id="lblInteres" styleClass="valor-slider" text="5" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        <ValoracionEvento fx:id="sldInteres" prefWidth="350.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="0" />
 
         <Label text="Difusión prevista:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
         <Slider fx:id="sldDifusion" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" prefWidth="350.0" snapToTicks="true" value="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
@@ -82,6 +95,16 @@
         <Label text="Organización:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
         <Slider fx:id="sldOrganizacion" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" prefWidth="350.0" snapToTicks="true" value="5.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
         <Label fx:id="lblOrganizacion" styleClass="valor-slider" text="5" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
     </GridPane>
 
     <!-- ============ Botones ============ -->
