@@ -91,7 +91,7 @@
                 GridPane.rowIndex="0" />
         <Label fx:id="lblInteres" styleClass="valor-slider" text="5" GridPane.columnIndex="2" GridPane.rowIndex="0" />
 
-        <Label text="Interés esperado:" labelFor="$sldDifusion" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <Label text="Difusión prevista:" labelFor="$sldDifusion" GridPane.columnIndex="0" GridPane.rowIndex="1" />
         <Slider fx:id="sldDifusion"
                 majorTickUnit="1.0"
                 max="10.0"
@@ -108,7 +108,7 @@
                 GridPane.rowIndex="1" />
         <Label fx:id="lblDifusion" styleClass="valor-slider" text="5" GridPane.columnIndex="2" GridPane.rowIndex="1" />
 
-        <Label text="Interés esperado:" labelFor="$sldOrganizacion" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <Label text="Organización esperada:" labelFor="$sldOrganizacion" GridPane.columnIndex="0" GridPane.rowIndex="2" />
         <Slider fx:id="sldOrganizacion"
                 majorTickUnit="1.0"
                 max="10.0"
