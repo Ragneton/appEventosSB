@@ -12,38 +12,83 @@
    <Label styleClass="titulo-home" text="AppEventos" />
    <Label styleClass="subtitulo-home" text="Gestión de eventos" />
 
-   <HBox spacing="20.0">
-      <!-- Cada tarjeta lleva 2 clases separadas por coma: la común (tarjeta) y la suya (colores) -->
-      <!-- Tarjeta Música -->
-      <VBox alignment="CENTER" onMouseClicked="#irAMusica" prefHeight="120.0" prefWidth="120.0" spacing="5.0" styleClass="tarjeta, tarjeta-musica">
-         <Label styleClass="tarjeta-icono" text="🎵" />
-         <Label styleClass="tarjeta-texto" text="MÚSICA" />
-      </VBox>
+   <!-- Primera mejora, cambio de los panales para que seean botones de verdad -->
+   <FlowPane hgap="20.0" vgap="20.0" prefWrapLength="700.0">
+      <Button onAction="#irAMusica"
+              prefHeight="120.0" prefWidth="120.0"
+              alignment="CENTER"
+              contentDisplay="TOP"
+              textAlignment="CENTER"
+              wrapText="true"
+              styleClass="tarjeta, tarjeta-musica"
+              text="MÚSICA"
+              accessibleText="Categoría Música"
+              accessibleHelp="Abre el formulario para registrar eventos musicales">
+         <graphic>
+            <Label text="🎵" styleClass="icono-tarjeta" />
+         </graphic>
+      </Button>
 
-      <!-- Tarjeta Tecnología -->
-      <VBox alignment="CENTER" onMouseClicked="#irATecnologia" prefHeight="120.0" prefWidth="120.0" spacing="5.0" styleClass="tarjeta, tarjeta-tecnologia">
-         <Label styleClass="tarjeta-icono" text="🖥️" />
-         <Label styleClass="tarjeta-texto" text="TECNOLOGÍA" />
-      </VBox>
+      <Button onAction="#irATecnologia"
+              prefHeight="120.0" prefWidth="120.0"
+              alignment="CENTER"
+              contentDisplay="TOP"
+              textAlignment="CENTER"
+              wrapText="true"
+              styleClass="tarjeta, tarjeta-tecnologia"
+              text="TECNOLOGÍA"
+              accessibleText="Categoría Tecnología"
+              accessibleHelp="Abre el formulario para registrar eventos tecnológicos">
+         <graphic>
+            <Label text="🖥️" styleClass="icono-tarjeta" />
+         </graphic>
+      </Button>
 
-      <!-- Tarjeta Deporte -->
-      <VBox alignment="CENTER" onMouseClicked="#irADeporte" prefHeight="120.0" prefWidth="120.0" spacing="5.0" styleClass="tarjeta, tarjeta-deporte">
-         <Label styleClass="tarjeta-icono" text="⚽" />
-         <Label styleClass="tarjeta-texto" text="DEPORTE" />
-      </VBox>
+      <Button onAction="#irADeporte"
+              prefHeight="120.0" prefWidth="120.0"
+              alignment="CENTER"
+              contentDisplay="TOP"
+              textAlignment="CENTER"
+              wrapText="true"
+              styleClass="tarjeta, tarjeta-deporte"
+              text="DEPORTE"
+              accessibleText="Categoría Deporte"
+              accessibleHelp="Abre el formulario para registrar eventos deportivos">
+         <graphic>
+            <Label text="⚽" styleClass="icono-tarjeta" />
+         </graphic>
+      </Button>
 
-      <!-- Tarjeta Cultura -->
-      <VBox alignment="CENTER" onMouseClicked="#irACultura" prefHeight="120.0" prefWidth="120.0" spacing="5.0" styleClass="tarjeta, tarjeta-cultura">
-         <Label styleClass="tarjeta-icono" text="⭐" />
-         <Label styleClass="tarjeta-texto" text="CULTURA" />
-      </VBox>
+      <Button onAction="#irACultura"
+              prefHeight="120.0" prefWidth="120.0"
+              alignment="CENTER"
+              contentDisplay="TOP"
+              textAlignment="CENTER"
+              wrapText="true"
+              styleClass="tarjeta, tarjeta-cultura"
+              text="CULTURA"
+              accessibleText="Categoría Cultura"
+              accessibleHelp="Abre el formulario para registrar eventos culturales">
+         <graphic>
+            <Label text="⭐" styleClass="icono-tarjeta" />
+         </graphic>
+      </Button>
 
-      <!-- Tarjeta Eventos -->
-      <VBox alignment="CENTER" onMouseClicked="#irAEventos" prefHeight="120.0" prefWidth="120.0" spacing="5.0" styleClass="tarjeta, tarjeta-eventos">
-         <Label styleClass="tarjeta-icono" text="📋" />
-         <Label styleClass="tarjeta-texto" text="EVENTOS" textAlignment="CENTER" wrapText="true" />
-      </VBox>
-   </HBox>
+      <Button onAction="#irAEventos"
+              prefHeight="120.0" prefWidth="120.0"
+              alignment="CENTER"
+              contentDisplay="TOP"
+              textAlignment="CENTER"
+              wrapText="true"
+              styleClass="tarjeta, tarjeta-eventos"
+              text="EVENTOS"
+              accessibleText="Listado de eventos"
+              accessibleHelp="Abre el listado de eventos registrados">
+         <graphic>
+            <Label text="📋" styleClass="icono-tarjeta" />
+         </graphic>
+      </Button>
+   </FlowPane>
 
    <Label styleClass="texto-home" text="Seleccione una categoría en el menú para registrar un evento" />
 </VBox>

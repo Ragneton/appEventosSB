@@ -5,7 +5,8 @@
 <?import javafx.scene.layout.*?>
 
 <!-- stylesheets: aquí se carga styles.css UNA sola vez y se aplica a todas las vistas que se cargan dentro -->
-<BorderPane fx:id="root" prefHeight="600.0" prefWidth="1080.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.controller.HelloController">
+
+<BorderPane fx:id="root" minHeight="600.0" minWidth="1080.0" prefHeight="600.0" prefWidth="1080.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.appeventossb.controller.HelloController">
    <left>
       <VBox alignment="CENTER" prefHeight="700.0" prefWidth="148.0" spacing="10.0" styleClass="menu-lateral">
          <padding>

@@ -11,7 +11,8 @@
 
     <Label styleClass="titulo" text="Listado de eventos" />
 
-    <TableView fx:id="tablaEventos" VBox.vgrow="ALWAYS">
+    <!-- Mejora de la tabla de los eventos, si no hay eventos muestra una indicacion-->
+    <TableView fx:id="tablaEventos" VBox.vgrow="ALWAYS" accessibleText="Listado de eventos registrados" accessibleHelp="Muestra los eventos registrados. Selecciona una fila con el ratón o el teclado para poder modificar ese evento.">
         <columns>
             <TableColumn fx:id="colCategoria" prefWidth="100.0" text="Categoría" />
             <TableColumn fx:id="colNombre" prefWidth="200.0" text="Nombre" />
@@ -21,9 +22,18 @@
             <TableColumn fx:id="colAforo" prefWidth="70.0" text="Aforo" />
             <TableColumn fx:id="colDestacado" prefWidth="90.0" text="Destacado" />
         </columns>
+
+        <placeholder>
+            <Label text="No hay eventos registrados todavía."
+                   styleClass="texto"
+                   accessibleText="La tabla está vacía porque todavía no hay eventos registrados." />
+        </placeholder>
     </TableView>
 
-    <Label styleClass="aviso" text="Selecciona un evento de la tabla para modificarlo" />
+
+    <Label styleClass="aviso"
+           text="Selecciona un evento de la tabla para modificarlo."
+           accessibleText="Instrucción: selecciona una fila de la tabla antes de pulsar Modificar evento." />
 
     <Button text="Modificar evento" onAction="#modificarEvento" styleClass="boton-guardar"/>
 

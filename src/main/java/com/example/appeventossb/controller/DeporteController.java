@@ -34,9 +34,6 @@ public class DeporteController {
         Utilidades.prepararFecha(dpFecha);
         Utilidades.prepararAforo(spAforo, 2500);
 
-        Utilidades.enlazar(sldInteres, lblInteres);
-        Utilidades.enlazar(sldDifusion, lblDifusion);
-        Utilidades.enlazar(sldOrganizacion, lblOrganizacion);
     }
 
     @FXML

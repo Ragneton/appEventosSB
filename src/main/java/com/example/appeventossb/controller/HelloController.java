@@ -7,9 +7,10 @@ import javafx.scene.control.Alert;
 import javafx.scene.layout.BorderPane;
 
 import java.io.IOException;
+import javafx.scene.layout.Region;
+import javafx.scene.control.ScrollPane;
 
 public class HelloController {
-
     // Carpeta donde están todos los FXML (empieza por / = desde la raíz de resources)
     private static final String RUTA = "/com/example/appeventossb/";
 
@@ -52,13 +53,34 @@ public class HelloController {
         }
     }
 
-    // Carga cualquier otra vista y la pone en el centro
+    // Carga cualquier vista y permite desplazarse si no cabe en pantalla
     private void cargarVista(String archivo) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + archivo));
-            root.setCenter(loader.load());
+
+            // Cargamos el contenido de la vista
+            Region contenido = loader.load();
+
+            // Evitamos que el contenido se comprima verticalmente
+            contenido.setMinHeight(Region.USE_PREF_SIZE);
+
+            // Lo introducimos en un ScrollPane
+            ScrollPane scrollPane = new ScrollPane(contenido);
+            scrollPane.setFitToWidth(true);
+            scrollPane.setFitToHeight(false);
+            scrollPane.setPannable(true);
+            scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+            scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+
+            root.setCenter(scrollPane);
+
         } catch (IOException e) {
-            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo cargar la vista: " + e.getMessage());
+            Utilidades.mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Error",
+                    "No se pudo cargar la vista: " + e.getMessage()
+            );
         }
     }
+
 }

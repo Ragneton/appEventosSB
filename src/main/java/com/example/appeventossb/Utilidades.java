@@ -78,4 +78,5 @@ public class Utilidades {
         slider.valueProperty().addListener((obs, viejo, nuevo) ->
                 etiqueta.setText(String.valueOf(nuevo.intValue())));
     }
+
 }

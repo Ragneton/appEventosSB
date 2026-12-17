@@ -66,16 +66,37 @@
 }
 
 /* ---------- Tarjetas de Home ---------- */
-/* Lo que tienen en común todas las tarjetas */
+/* Lo que tienen en común todas las tarjetas + La mejora al ser botones */
 .tarjeta {
     -fx-background-radius: 20;
     -fx-border-radius: 20;
     -fx-border-width: 3;
     -fx-cursor: hand;
+    -fx-padding: 10;
+    -fx-text-fill: #222222;
+    -fx-font-family: "Arial";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-insets: 0;
+    -fx-alignment: CENTER;
+    -fx-content-display: TOP;
+    -fx-text-alignment: CENTER;
+    -fx-graphic-text-gap: 6px;
+}
+
+.icono-tarjeta {
+    -fx-font-size: 28px;
 }
 
 .tarjeta:hover {
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 15, 0, 0, 4);
+}
+
+/* Foco visible al navegar con el teclado */
+.tarjeta:focused {
+    -fx-border-color: #111111;
+    -fx-border-width: 4;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 8, 0, 0, 2);
 }
 
 /* Lo que cambia en cada una: los colores */
@@ -134,8 +155,9 @@
 }
 
 /* Botones principales (Guardar evento, Guardar cambios) */
+/* Mejora en el contraste de colores */
 .boton-guardar {
-    -fx-background-color: #3f9a73;
+    -fx-background-color: #236b4b;
     -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-background-radius: 10;
@@ -144,11 +166,11 @@
 }
 
 .boton-guardar:hover {
-    -fx-background-color: #2f7a5b;
+    -fx-background-color: #1c563c;
 }
 
 .boton-guardar:pressed {
-    -fx-background-color: #256448;
+    -fx-background-color: #16452f;
 }
 
 /* Botones secundarios (Limpiar, Cancelar) */
@@ -166,4 +188,14 @@
 
 .boton-secundario:pressed {
     -fx-background-color: #b8b8b8;
+}
+
+/* ---------- Foco visible para navegación con teclado ---------- */
+.boton-menu:focused,
+.boton-guardar:focused,
+.boton-secundario:focused {
+    -fx-border-color: #111111;
+    -fx-border-width: 3;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.65), 7, 0, 0, 1);
 }
