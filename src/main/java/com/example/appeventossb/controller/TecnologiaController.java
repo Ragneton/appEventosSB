@@ -37,6 +37,10 @@ public class TecnologiaController {
         Utilidades.prepararFecha(dpFecha);
         Utilidades.prepararAforo(spAforo, 5000);
 
+        Utilidades.enlazar(sldInteres, lblInteres);
+        Utilidades.enlazar(sldDifusion, lblDifusion);
+        Utilidades.enlazar(sldOrganizacion, lblOrganizacion);
+
     }
 
     @FXML

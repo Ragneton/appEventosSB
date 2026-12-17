@@ -35,6 +35,10 @@ public class CulturaController {
         Utilidades.prepararFecha(dpFecha);
         Utilidades.prepararAforo(spAforo, 100000);
 
+        Utilidades.enlazar(sldInteres, lblInteres);
+        Utilidades.enlazar(sldDifusion, lblDifusion);
+        Utilidades.enlazar(sldOrganizacion, lblOrganizacion);
+
     }
 
     @FXML

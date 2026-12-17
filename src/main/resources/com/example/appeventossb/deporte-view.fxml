@@ -73,16 +73,55 @@
     <Label styleClass="subtitulo" text="Valoraciones previas (1-10)" />
 
     <GridPane hgap="15.0" vgap="15.0">
-        <Label text="Interés esperado:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-        <Slider fx:id="sldInteres" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" prefWidth="350.0" snapToTicks="true" value="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <Label text="Interés esperado:" labelFor="$sldInteres" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <Slider fx:id="sldInteres"
+                majorTickUnit="1.0"
+                max="10.0"
+                min="1.0"
+                minorTickCount="0"
+                prefWidth="350.0"
+                snapToTicks="true"
+                showTickLabels="true"
+                showTickMarks="true"
+                value="5.0"
+                accessibleText="Interés esperado"
+                accessibleHelp="Selecciona un valor entre 1 y 10"
+                GridPane.columnIndex="1"
+                GridPane.rowIndex="0" />
         <Label fx:id="lblInteres" styleClass="valor-slider" text="5" GridPane.columnIndex="2" GridPane.rowIndex="0" />
 
-        <Label text="Difusión prevista:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-        <Slider fx:id="sldDifusion" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" prefWidth="350.0" snapToTicks="true" value="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Label text="Interés esperado:" labelFor="$sldDifusion" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <Slider fx:id="sldDifusion"
+                majorTickUnit="1.0"
+                max="10.0"
+                min="1.0"
+                minorTickCount="0"
+                prefWidth="350.0"
+                snapToTicks="true"
+                showTickLabels="true"
+                showTickMarks="true"
+                value="5.0"
+                accessibleText="Difusión prevista"
+                accessibleHelp="Selecciona un valor entre 1 y 10"
+                GridPane.columnIndex="1"
+                GridPane.rowIndex="1" />
         <Label fx:id="lblDifusion" styleClass="valor-slider" text="5" GridPane.columnIndex="2" GridPane.rowIndex="1" />
 
-        <Label text="Organización:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-        <Slider fx:id="sldOrganizacion" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" prefWidth="350.0" snapToTicks="true" value="5.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        <Label text="Interés esperado:" labelFor="$sldOrganizacion" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <Slider fx:id="sldOrganizacion"
+                majorTickUnit="1.0"
+                max="10.0"
+                min="1.0"
+                minorTickCount="0"
+                prefWidth="350.0"
+                snapToTicks="true"
+                showTickLabels="true"
+                showTickMarks="true"
+                value="5.0"
+                accessibleText="Organización"
+                accessibleHelp="Selecciona un valor entre 1 y 10"
+                GridPane.columnIndex="1"
+                GridPane.rowIndex="2" />
         <Label fx:id="lblOrganizacion" styleClass="valor-slider" text="5" GridPane.columnIndex="2" GridPane.rowIndex="2" />
         <columnConstraints>
             <ColumnConstraints />
