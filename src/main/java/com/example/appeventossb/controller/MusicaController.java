@@ -112,6 +112,28 @@ public class MusicaController {
     }
 
     @FXML
+    private void confirmarLimpiar() {
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+
+        confirmacion.setTitle("Confirmar limpieza");
+        confirmacion.setHeaderText("¿Quieres limpiar el formulario?");
+        confirmacion.setContentText(
+                "Se perderán todos los datos que hayas introducido."
+        );
+
+        confirmacion.getButtonTypes().setAll(
+                ButtonType.YES,
+                ButtonType.NO
+        );
+
+        confirmacion.showAndWait().ifPresent(respuesta -> {
+            if (respuesta == ButtonType.YES) {
+                limpiar();
+            }
+        });
+    }
+
+    @FXML
     private void limpiar() {
         campoNombre.setTexto("");
         txtUbicacion.clear();

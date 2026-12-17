@@ -136,6 +136,6 @@
     <!-- ============ Botones ============ -->
     <HBox spacing="15.0">
         <Button onAction="#guardar" styleClass="boton-guardar" text="Guardar evento" />
-        <Button onAction="#limpiar" styleClass="boton-secundario" text="Limpiar" />
+        <Button onAction="#confirmarLimpiar" styleClass="boton-secundario" text="Limpiar" />
     </HBox>
 </VBox>
