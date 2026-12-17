@@ -8,6 +8,8 @@ import javafx.scene.layout.BorderPane;
 
 import java.io.IOException;
 
+import com.example.appeventossb.model.Evento;
+
 public class HelloController {
     // Carpeta donde están todos los FXML (empieza por / = desde la raíz de resources)
     private static final String RUTA = "/com/example/appeventossb/";
@@ -34,8 +36,108 @@ public class HelloController {
     @FXML private void irACultura()    {
         cargarVista("cultura-view.fxml");
     }
-    @FXML private void irAEventos() {
-        cargarVista("eventos-view.fxml");
+    @FXML
+    private void irAEventos() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + "eventos-view.fxml"));
+            root.setCenter(loader.load());
+
+            EventosController controlador = loader.getController();
+            controlador.setNavegarEdicion(this::abrirEdicion);
+
+        } catch (IOException e) {
+            Utilidades.mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Error",
+                    "No se pudo cargar la vista: " + e.getMessage()
+            );
+        }
+    }
+
+    private void abrirEdicion(Evento evento) {
+        switch (evento.getCategoria()) {
+            case "Música":
+                try {
+                    FXMLLoader loader = new FXMLLoader(
+                            getClass().getResource(RUTA + "musica-view.fxml")
+                    );
+
+                    root.setCenter(loader.load());
+
+                    MusicaController controlador = loader.getController();
+                    controlador.setEvento(evento);
+
+                } catch (IOException e) {
+                    Utilidades.mostrarAlerta(
+                            Alert.AlertType.ERROR,
+                            "Error",
+                            "No se pudo cargar la vista: " + e.getMessage()
+                    );
+                }
+                break;
+
+            case "Tecnología":
+                try {
+                    FXMLLoader loader = new FXMLLoader(
+                            getClass().getResource(RUTA + "tecnologia-view.fxml")
+                    );
+
+                    root.setCenter(loader.load());
+
+                    TecnologiaController controlador = loader.getController();
+                    controlador.setEvento(evento);
+
+                } catch (IOException e) {
+                    Utilidades.mostrarAlerta(
+                            Alert.AlertType.ERROR,
+                            "Error",
+                            "No se pudo cargar la vista: " + e.getMessage()
+                    );
+                }
+                break;
+
+            case "Deporte":
+                try {
+                    FXMLLoader loader = new FXMLLoader(
+                            getClass().getResource(RUTA + "deporte-view.fxml")
+                    );
+
+                    root.setCenter(loader.load());
+
+                    DeporteController controlador = loader.getController();
+                    controlador.setEvento(evento);
+
+                } catch (IOException e) {
+                    Utilidades.mostrarAlerta(
+                            Alert.AlertType.ERROR,
+                            "Error",
+                            "No se pudo cargar la vista: " + e.getMessage()
+                    );
+                }
+                break;
+
+
+            case "Cultura":
+                try {
+                    FXMLLoader loader = new FXMLLoader(
+                            getClass().getResource(RUTA + "cultura-view.fxml")
+                    );
+
+                    root.setCenter(loader.load());
+
+                    CulturaController controlador = loader.getController();
+                    controlador.setEvento(evento);
+
+                } catch (IOException e) {
+                    Utilidades.mostrarAlerta(
+                            Alert.AlertType.ERROR,
+                            "Error",
+                            "No se pudo cargar la vista: " + e.getMessage()
+                    );
+                }
+                break;
+
+        }
     }
 
     // Carga Home y le pasa la acción de navegar a su controlador

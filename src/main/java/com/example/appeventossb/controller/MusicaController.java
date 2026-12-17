@@ -10,8 +10,12 @@ import org.example.componentes.ValoracionEvento;
 
 import java.io.IOException;
 
+import com.example.appeventossb.model.Evento;
+import java.time.LocalDate;
+
 public class MusicaController {
     private final EventoCSVDAO dao = new EventoCSVDAO();
+    private Evento eventoEnEdicion;
 
     // Cada campo se llama igual que su fx:id del FXML
     @FXML private CampoTextoValidado campoNombre;
@@ -54,7 +58,6 @@ public class MusicaController {
         // ---- Validaciones
         StringBuilder errores = new StringBuilder();
 
-        // Parte del componente crado
         if (!campoNombre.validar()) {
             errores.append("- El nombre es obligatorio\n");
         }
@@ -67,47 +70,87 @@ public class MusicaController {
         if (cmbTipo.getCategoriaSeleccionada() == null) {
             errores.append("- Debes elegir un tipo\n");
         }
-        if (cmbPublico.getValue() == null) {
-            errores.append("- Debes elegir un público\n");
+
+        // Estas validaciones solo son necesarias al crear un evento.
+        if (eventoEnEdicion == null) {
+            if (cmbPublico.getValue() == null) {
+                errores.append("- Debes elegir un público\n");
+            }
+            if (txtDescripcion.getText().isBlank()) {
+                errores.append("- La descripción es obligatoria\n");
+            }
         }
+
         if (spAforo.getValue() <= 0) {
             errores.append("- El aforo debe ser mayor que 0\n");
         }
-        if (txtDescripcion.getText().isBlank()) {
-            errores.append("- La descripción es obligatoria\n");
-        }
 
         if (errores.length() > 0) {
-            Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Faltan datos", errores.toString());
+            Utilidades.mostrarAlerta(
+                    Alert.AlertType.WARNING,
+                    "Faltan datos",
+                    errores.toString()
+            );
             return;
         }
 
-        // ---- Línea del CSV
-        RadioButton modalidad = (RadioButton) grupoModalidad.getSelectedToggle();
         String destacado = cbDestacado.isSelected() ? "Sí" : "No";
 
-        String linea = EventoCSVDAO.codificar(campoNombre.getTexto()) + ";"
-                + cmbTipo.getCategoriaSeleccionada() + ";"
-                + EventoCSVDAO.codificar(txtUbicacion.getText()) + ";"
-                + dpFecha.getValue() + ";"
-                + spAforo.getValue() + ";"
-                + destacado + ";"
-                + cmbPublico.getValue() + ";"
-                + modalidad.getText() + ";"
-                + EventoCSVDAO.codificar(txtDescripcion.getText()) + ";"
-                + sldInteres.getValoracion() + ";"
-                + (int) sldDifusion.getValue() + ";"
-                + (int) sldOrganizacion.getValue();
-
-        String cabecera = "Nombre;Tipo;Ubicacion;Fecha;Aforo;Destacado;Publico;Modalidad;Descripcion;Interes;Difusion;Organizacion";
-
-        // ---- Guardar
         try {
-            dao.guardar(EventoCSVDAO.MUSICA, cabecera, linea);
-            Utilidades.mostrarAlerta(Alert.AlertType.INFORMATION, "Guardado", "El evento se ha guardado correctamente.");
+            // ---- Modificar evento existente
+            if (eventoEnEdicion != null) {
+                eventoEnEdicion.setNombre(campoNombre.getTexto());
+                eventoEnEdicion.setUbicacion(txtUbicacion.getText());
+                eventoEnEdicion.setFecha(dpFecha.getValue().toString());
+                eventoEnEdicion.setAforo(String.valueOf(spAforo.getValue()));
+                eventoEnEdicion.setDestacado(destacado);
+
+                dao.modificar(eventoEnEdicion);
+
+                eventoEnEdicion = null;
+
+                Utilidades.mostrarAlerta(
+                        Alert.AlertType.INFORMATION,
+                        "Modificado",
+                        "El evento se ha modificado correctamente."
+                );
+
+            } else {
+                // ---- Crear evento nuevo
+                RadioButton modalidad = (RadioButton) grupoModalidad.getSelectedToggle();
+
+                String linea = EventoCSVDAO.codificar(campoNombre.getTexto()) + ";"
+                        + cmbTipo.getCategoriaSeleccionada() + ";"
+                        + EventoCSVDAO.codificar(txtUbicacion.getText()) + ";"
+                        + dpFecha.getValue() + ";"
+                        + spAforo.getValue() + ";"
+                        + destacado + ";"
+                        + cmbPublico.getValue() + ";"
+                        + modalidad.getText() + ";"
+                        + EventoCSVDAO.codificar(txtDescripcion.getText()) + ";"
+                        + sldInteres.getValoracion() + ";"
+                        + (int) sldDifusion.getValue() + ";"
+                        + (int) sldOrganizacion.getValue();
+
+                String cabecera = "Nombre;Tipo;Ubicacion;Fecha;Aforo;Destacado;Publico;Modalidad;Descripcion;Interes;Difusion;Organizacion";
+
+                dao.guardar(EventoCSVDAO.MUSICA, cabecera, linea);
+
+                Utilidades.mostrarAlerta(
+                        Alert.AlertType.INFORMATION,
+                        "Guardado",
+                        "El evento se ha guardado correctamente."
+                );
+            }
+
             limpiar();
+
         } catch (IOException ex) {
-            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo guardar: " + ex.getMessage());
+            Utilidades.mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Error",
+                    "No se pudo guardar: " + ex.getMessage()
+            );
         }
     }
 
@@ -147,5 +190,16 @@ public class MusicaController {
         sldInteres.setValoracion(5);
         sldDifusion.setValue(5);
         sldOrganizacion.setValue(5);
+    }
+
+    public void setEvento(Evento evento) {
+        eventoEnEdicion = evento;
+
+        campoNombre.setTexto(evento.getNombre());
+        txtUbicacion.setText(evento.getUbicacion());
+        cmbTipo.setCategoriaSeleccionada(evento.getTipo());
+        dpFecha.setValue(LocalDate.parse(evento.getFecha()));
+        spAforo.getValueFactory().setValue(Integer.parseInt(evento.getAforo()));
+        cbDestacado.setSelected(evento.getDestacado().equalsIgnoreCase("Sí"));
     }
 }

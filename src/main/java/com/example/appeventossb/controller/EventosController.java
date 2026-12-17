@@ -8,13 +8,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
 import java.io.IOException;
-
-import java.io.IOException;
+import java.util.function.Consumer;
 
 public class EventosController {
 
@@ -31,6 +26,8 @@ public class EventosController {
     @FXML private TableColumn<Evento, String> colAforo;
     @FXML private TableColumn<Evento, String> colDestacado;
     @FXML private Label lblTotal;
+
+    private Consumer<Evento> navegarEdicion;
 
     @FXML
     public void initialize() {
@@ -55,39 +52,26 @@ public class EventosController {
         lblTotal.setText("Total de eventos: " + eventos.size());
     }
 
-
     @FXML
     private void modificarEvento() {
         Evento evento = tablaEventos.getSelectionModel().getSelectedItem();
 
         if (evento == null) {
-            Utilidades.mostrarAlerta(Alert.AlertType.WARNING, "Selecciona un evento", "Debes seleccionar un evento de la tabla.");
+            Utilidades.mostrarAlerta(
+                    Alert.AlertType.WARNING,
+                    "Selecciona un evento",
+                    "Debes seleccionar un evento de la tabla."
+            );
             return;
         }
 
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/appeventossb/editar-evento-view.fxml"));
-
-            Parent root = loader.load();
-
-            EditarEventoController controlador = loader.getController();
-
-            controlador.setEvento(evento, () -> {
-                tablaEventos.refresh();
-                lblTotal.setText("Total de eventos: " + tablaEventos.getItems().size());
-            });
-
-            Stage ventana = new Stage();
-            ventana.setTitle("Modificar evento");
-            ventana.setScene(new Scene(root));
-            ventana.setMinWidth(500);
-            ventana.setMinHeight(400);
-            ventana.show();
-
-        } catch (IOException e) {
-            Utilidades.mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir la pantalla de edición: " + e.getMessage());
+        if (navegarEdicion != null) {
+            navegarEdicion.accept(evento);
         }
     }
 
 
+    public void setNavegarEdicion(Consumer<Evento> navegarEdicion) {
+        this.navegarEdicion = navegarEdicion;
+    }
 }
